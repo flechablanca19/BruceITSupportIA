@@ -1,0 +1,78 @@
+name: "Solicitar diagnóstico, auditoría o precios"
+description: "Contanos sobre tu empresa y tu necesidad o pedí la lista de precios. Te respondemos con una propuesta inicial."
+title: "[Solicitud] "
+labels: ["solicitud", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Antes de empezar
+
+        > **Este issue es público.** No incluyas credenciales, datos personales de terceros ni detalles confidenciales.
+        > Si necesitás privacidad, escribinos por GitHub a [@flechablanca19](https://github.com/flechablanca19) para coordinar un canal seguro y firmar un NDA.
+
+        > **Los precios no se publican en el repositorio.** Para conocerlos, elegí la opción **"Solicitar lista de precios"** (o el servicio que te interesa) y te los compartimos en la respuesta.
+
+        Respondemos en un plazo aproximado de **2 días hábiles**.
+  - type: input
+    id: empresa
+    attributes:
+      label: Empresa o proyecto
+      description: Nombre o rubro (podés usar un alias si preferís)
+      placeholder: "Ej.: Estudio Contable XYZ (Buenos Aires)"
+    validations:
+      required: true
+  - type: dropdown
+    id: servicio
+    attributes:
+      label: "¿Qué servicio o información te interesa?"
+      options:
+        - Solicitar lista de precios
+        - Auditoría Express
+        - Auditoría Completa
+        - Ciber-Soporte mensual
+        - Evaluación de Agentes IA
+        - Taller IA segura
+        - No estoy seguro/a: necesito un diagnóstico
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto y dolor principal
+      description: "¿Qué te preocupa y qué te gustaría lograr?"
+      placeholder: "Ej.: Tenemos una app web con pagos, nunca hicimos una auditoría y un cliente enterprise nos pide garantías de seguridad."
+    validations:
+      required: true
+  - type: textarea
+    id: stack
+    attributes:
+      label: Stack y activos (sin datos sensibles)
+      description: Tecnologías, nube, cantidad aproximada de repositorios, dominios o equipos.
+      placeholder: "Ej.: Next.js + PostgreSQL en AWS, 3 repositorios, 2 dominios, 15 empleados."
+  - type: dropdown
+    id: urgencia
+    attributes:
+      label: Urgencia
+      options:
+        - Exploratoria (sin fecha definida)
+        - Próximas 4 semanas
+        - Próximos 7 días
+        - Urgente (incidente en curso o exigencia de cliente)
+    validations:
+      required: true
+  - type: input
+    id: contacto
+    attributes:
+      label: "¿Cómo preferís que te contactemos?"
+      description: Email, LinkedIn o usuario de GitHub (opcional)
+      placeholder: "Ej.: usuario@empresa.com"
+  - type: checkboxes
+    id: confirmaciones
+    attributes:
+      label: Confirmaciones
+      options:
+        - label: Entiendo que este issue es público y no incluí información confidencial.
+          required: true
+        - label: Entiendo que cualquier prueba activa requiere contrato, NDA y autorización escrita previa.
+          required: true

@@ -1,0 +1,36 @@
+name: "Proponer una mejora"
+description: "Ideas para mejorar la documentación, la oferta, el stack o la operación."
+title: "[Mejora] "
+labels: ["mejora"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: "¿Qué problema o necesidad ves?"
+      description: Describí la situación actual y por qué vale la pena mejorarla.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+      description: "¿Cómo lo resolverías? Si aplica, incluí ejemplos o referencias."
+    validations:
+      required: true
+  - type: dropdown
+    id: impacto
+    attributes:
+      label: Impacto esperado
+      options:
+        - Bajo (detalle o claridad)
+        - Medio (mejora concreta de uso o entrega)
+        - Alto (cambia alcance, seguridad o modelo de negocio)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Entiendo que los cambios de alcance, precio o legales requieren revisión humana (HITL).
+          required: true

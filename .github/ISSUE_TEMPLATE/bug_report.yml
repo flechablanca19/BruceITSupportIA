@@ -1,0 +1,57 @@
+name: "Reportar un problema del repositorio o del stack"
+description: "Algo de la documentación, los scripts o el entorno documentado no funciona como se describe."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportarlo. **No incluyas secretos, tokens, `.env` ni datos de clientes.** Para vulnerabilidades, seguí [SECURITY.md](https://github.com/flechablanca19/BruceITSupportIA/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Área afectada"
+      options:
+        - Documentación
+        - Scripts de instalación o verificación
+        - Configuración de OpenCode / MCP
+        - Terraform / OpenRouter
+        - Agentes o skill de auditoría
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: "¿Qué pasa?"
+      description: Describí el problema y el resultado que esperabas.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Clonar el repo
+        2. Ejecutar `./scripts/setup.sh`
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Entorno
+      description: Sistema operativo, versiones relevantes (Python, Node, Docker, OpenCode).
+      placeholder: "Ej.: Ubuntu 24.04, Python 3.13, Node 22, Docker 29"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs o capturas (sin secretos)
+      description: Pegá solo las líneas relevantes, revisando que no haya tokens ni rutas con datos personales.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Revisé que no haya información confidencial ni secretos en este reporte.
+          required: true

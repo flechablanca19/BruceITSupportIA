@@ -1,0 +1,48 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Copias de trabajo de terceros y stack generado localmente
+# (se reconstruyen con ./scripts/setup.sh — ver docs/INSTALACION.md)
+repos/
+.opencode/agents/
+.opencode/skills/
+.opencode/logs/
+
+# Entregables y datos de clientes (confidencial)
+audits/
+clientes/
+strix_runs/
+
+# Material fuente de marca (no se versiona; los assets públicos viven en docs/assets/)
+/logo BRUCE/
+
+# Lista de precios local (no se publica en GitHub: se comparte a solicitud por issue)
+/PRECIOS.local.md
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+crash.log
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+*.swp

@@ -1,0 +1,35 @@
+name: Calidad del repositorio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  documentacion:
+    name: Validación de docs, enlaces y scripts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar PyYAML (validación de plantillas de issues)
+        run: python -m pip install --disable-pip-version-check pyyaml
+
+      - name: Validar JSON, SVG, YAML, enlaces y secretos
+        run: python3 scripts/check-repo.py
+
+      - name: Validar sintaxis de scripts Bash
+        run: |
+          for f in scripts/*.sh; do
+            bash -n "$f"
+            echo "OK $f"
+          done

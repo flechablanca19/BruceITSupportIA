@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Bruce — Protección Digital">
+  <title>Bruce — Protección Digital</title>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#101828"/>
+  <!-- Marca BRUCE: C geométrica + cuña magenta del logo oficial -->
+  <g transform="translate(64 58) scale(1.42)">
+    <g fill="#ffffff">
+      <rect x="0" y="11" width="23" height="73"/>
+      <rect x="23" y="0" width="37" height="22"/>
+      <rect x="0" y="11" width="83" height="11"/>
+      <rect x="59" y="11" width="24" height="26"/>
+      <rect x="0" y="73" width="60" height="11"/>
+      <rect x="23" y="84" width="37" height="12"/>
+    </g>
+    <polygon points="49,45 90,45 90,95 79,95 60,58 49,58" fill="#e02878"/>
+  </g>
+</svg>

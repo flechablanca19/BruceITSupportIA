@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "cve-mcp": {
+        "type": "local",
+        "command": ["bash", "scripts/mcp-cve.sh"],
+        "cwd": ".",
+        "environment": {
+          "MCP_TRANSPORT": "stdio",
+          "REQUEST_TIMEOUT": "30",
+          "MAX_RETRIES": "3"
+        }
+      }
+    }
+  }
+}
