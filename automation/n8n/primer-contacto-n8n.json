@@ -1,0 +1,282 @@
+{
+  "name": "Primer Contacto N8N - Gmail a Google Meet con Pago Aprobado",
+  "namespace": "",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "googleApi",
+        "event": "messageReceived",
+        "simple": false,
+        "maxResults": 1,
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "readStatus": "unread",
+          "q": "is:unread -from:me"
+        }
+      },
+      "name": "Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ],
+      "path": ""
+    },
+    {
+      "parameters": {
+        "functionCode": "Extract problem, context, and urgency from email body\\n\\nconst email = $json;\\n\\n// Get the full text from the email\\nlet textBody = email.text || '';\\nlet htmlBody = email.html || '';\\n\\n// Try to get from simplified response if available\\nif (email.body) {\\n  textBody = email.body.text || '';\\n  htmlBody = email.body.html || '';\\n}\\n\\n// Basic extraction - look for key fields\\nconst extractField = (body, keywords) => {\\n  const lower = body.toLowerCase();\\n  for (const kw of keywords) {\\n    const idx = lower.indexOf(kw.toLowerCase());\\n    if (idx >= 0) {\\n      // Get a reasonable snippet after the keyword\\n      const start = Math.min(idx + kw.length, lower.length);\\n      const end = Math.min(start + 200, lower.length);\\n      return body.substring(start, end).trim();\\n    }\\n  }\\n  return '';\\n};\\n\\nconst problem = extractField(textBody, ['problema', 'problem', 'issue'])\\n  || extractField(htmlBody, ['problema', 'problem', 'issue'])\\n  || 'Solicitud de soporte sin especificar';\\n\\nconst context = extractField(textBody, ['contexto', 'context'])\\n  || extractField(htmlBody, ['contexto', 'context'])\\n  || 'No proporcionado';\\n\\nconst urgency = extractField(textBody, ['urgencia', 'urgency', 'incidente'])\\n  || extractField(htmlBody, ['urgencia', 'urgency', 'incidente'])\\n  || 'normal';\\n\\n// Store extracted data for later nodes\\nconst data = {}\\ndata.problema = problem\\ndata.contexto = context\\ndata.urgencia = urgency\\ndata.emailId = $node[0].id\\ndata.emailSubject = $json.subject || ''\\ndata.emailFrom = $json.from || ''\\n\\nreturn [{\\n  json: data,\\n  ...$item.json\\n}];"
+      },
+      "name": "Extraer Datos Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ],
+      "path": ""
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "create",
+        "calendar": {
+          "mode": "list",
+          "value": "primary"
+        },
+        "start": "={{ $addDays($now, 7) }}",
+        "end": "={{ $addDays($now, 8) }}",
+        "useDefaultReminders": true,
+        "additionalFields": {
+          "conferenceDataUi": {
+            "conferenceDataValues": {
+              "conferenceSolution": "hangoutsMeet"
+            }
+          }
+        },
+        "summary": "Soporte IT - {{ $json.problema.substring(0, 50) }}",
+        "description": "Problema: {{ $json.problema }}\\nContexto: {{ $json.contexto }}\\nUrgencia: {{ $json.urgencia }}\\nSolicitado por: {{ $json.emailFrom }}\\n\nSolicitud de consulta de soporte IT. Ver detalles antes de confirmar reunión.",
+        "sendUpdates": "none",
+        "guestsCanInviteOthers": false,
+        "attendees": ""
+      },
+      "name": "Crear Reunión Tentativa",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1,
+      "position": [
+        750,
+        300
+      ],
+      "path": ""
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "{{ $json.emailFrom }}",
+        "subject": "Solicitud de Consulta de Soporte IT - Favor de completar y aprobar pago",
+        "message": "Hola,\\n\\nGracias por contactar Bruce IT Support IA. Hemos recibido su solicitud y estamos listos para ayudarle.\\n\\n**Datos de su solicitud:**\\n- Problema: {{ $json.problema }}\\n- Contexto: {{ $json.contexto }}\\n- Urgencia: {{ $json.urgencia }}\\n\\n**Próximos pasos:**\\n1. Para agendar nuestra reunión de diagnóstico, es necesario realizar el pago de la consulta.\\n2. El costo de la consulta será confirmado en su propuesta.\\n3. Por favor realice el pago mediante el siguiente enlace seguro:\\n   https://github.com/flechablanca19/BruceITSupportIA/issues/new/choose\\n\\n**Una vez completado el pago:**\\n- El pago será revisado por nuestro equipo\\n- Confirmaremos la reunión y le enviaremos el link de Google Meet\\n- La reunión se agendará para su diagnóstico inicial\\n\\nAtentamente,\\nBruce IT Support IA",
+        "emailType": "html"
+      },
+      "name": "Enviar Solicitud Pago",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        200
+      ],
+      "path": ""
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendAndWait",
+        "sendTo": "equipo@bruceitsupportia.com",
+        "subject": "Aprobación de Pago - Consulta de Soporte IT",
+        "message": "Solicitud de consulta recibida y pendiente de pago.\\n\\n**Datos de la solicitud:**\\n- Problema: {{ $json.problema }}\\n- Contexto: {{ $json.contexto }}\\n- Urgencia: {{ $json.urgencia }}\\n- Solicitante: {{ $json.emailFrom }}\\n\\n**Instrucciones:**\\n1. Revise los datos de la solicitud anterior\\n2. Aprobare o rechace el pago correspondiente\\n3. Use los botones de abajo para responder\\n\\n**Responda:**\\n- Aprobar: El pago está confirmado y procederemos a agendar la reunión\\n- Rechazar: El pago no ha sido completado, solicitar al cliente que complete el pago\\n\\n--\\nEste es un mensaje automático de Bruce IT Support IA.\\nNo responda a menos que esté aprobando o rechazando el pago.",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Aprobar Pago",
+            "disapproveLabel": "Rechazar Pago"
+          }
+        },
+        "defineForm": "fields",
+        "appendAttribution": true
+      },
+      "name": "Esperar Aprobación Pago",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        400
+      ],
+      "path": ""
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "update",
+        "calendar": {
+          "mode": "list",
+          "value": "primary"
+        },
+        "eventId": "={{ $node[\"Crear Reunión Tentativa\"].json.id }}",
+        "updateFields": "attendeesUi",
+        "attendeesUi": {
+          "values": {
+            "mode": "add",
+            "attendees": [
+              {
+                "email": "={{ $json.emailFrom }}",
+                "displayName": "={{ $json.emailFrom }}"
+              }
+            ]
+          }
+        },
+        "sendUpdates": "all",
+        "timezone": "America/Argentina/Buenos_Aires"
+      },
+      "name": "Actualizar Reunión con Cliente",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1,
+      "position": [
+        1250,
+        300
+      ],
+      "path": ""
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "{{ $json.emailFrom }}",
+        "subject": "✅ Reunión Agendada - Su consulta de soporte IT",
+        "message": "Hola,\\n\\n**Excelente noticia!** Su pago ha sido aprobado y ya estamos procesando su solicitud.\\n\\n**Link de la reunión Google Meet:**{{ $node[\"Actualizar Reunión con Cliente\"].hangoutLink }}\\n\\n**Datos de su reunión:**\\n- Fecha y hora: {{ $node[\"Crear Reunión Tentativa\"].json.start }}\\n- Duración: 30 minutos\\n- Temática: {{ $json.problema }}\\n\\n**Lo que sucederá en la reunión:**\\n1. Diagnóstico inicial de su problema\\n2. Evaluación de contexto y urgencia\\n3. Propuesta de solución y próximos pasos\\n4. Presupuesto y hoja de ruta\\n\\n**Por favor:**\\n- Únase a la reunión 5 minutos antes\\n- Tenga listo acceso a su sistema/aplicación\\n- Prepare cualquier duda o pregunta\\n\\nSi no puede asistir en el horario programado, avísenos de inmediato y re-agendaremos.\\n\\nAtentamente,\\nBruce IT Support IA",
+        "emailType": "html"
+      },
+      "name": "Enviar Link Reunión",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        1250,
+        100
+      ],
+      "path": ""
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "equipo@bruceitsupportia.com",
+        "subject": "Rechazo de Pago - Solicitud de {{ $json.problema }}",
+        "message": "Solicitud de soporte rechazada por falta de pago confirmado.\\n\\n**Solicitante:** {{ $json.emailFrom }}\\n**Problema:** {{ $json.problema }}\\n**Contexto:** {{ $json.contexto }}\\n**Urgencia:** {{ $json.urgencia }}\\n\\n**Acción:** El cliente no aprobó/confirmó el pago. Se sugiere:\\n- Enviar recordatorio de pago al cliente\\n- Solicitar que complete el pago antes de proceder\\n- O contactar al cliente para acordar alternativa\\n\\n--\\nMensaje automático de Bruce IT Support IA",
+        "emailType": "html"
+      },
+      "name": "Notificar Rechazo",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        1250,
+        500
+      ],
+      "path": ""
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Extraer Datos Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer Datos Email": {
+      "main": [
+        [
+          {
+            "node": "Crear Reunión Tentativa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear Reunión Tentativa": {
+      "main": [
+        [
+          {
+            "node": "Enviar Solicitud Pago",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar Solicitud Pago": {
+      "main": [
+        [
+          {
+            "node": "Esperar Aprobación Pago",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar Aprobación Pago": {
+      "main": [
+        [
+          {
+            "node": "Actualizar Reunión con Cliente",
+            "type": "onApproval",
+            "index": 0
+          },
+          {
+            "node": "Notificar Rechazo",
+            "type": "onRejection",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar Reunión con Cliente": {
+      "main": [
+        [
+          {
+            "node": "Enviar Link Reunión",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notificar Rechazo": {
+      "main": [
+        [
+          {
+            "node": "Enviar Link Reunión",
+            "type": "bypass"
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionTimeout": 3600,
+    "errorWorkflow": ""
+  },
+  "id": "workflow-primer-contacto"
+}
