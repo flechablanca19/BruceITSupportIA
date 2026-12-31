@@ -1,6 +1,24 @@
-# Bruce IT Support IA
+<div align="center">
+  <img src="docs/assets/banner.svg" alt="Bruce IT Support IA — Ciberseguridad y soporte IT operado por agentes IA" width="100%">
+  <br><br>
 
-**Ciberseguridad y soporte IT de nivel enterprise para empresas y estudios profesionales:** auditorías verificadas y Ciber-Soporte mensual operados por agentes IA + supervisión humana.
+  [![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-e02878?style=flat-square)](LICENSE)
+  [![Documentación](https://img.shields.io/badge/Documentaci%C3%B3n-completa-9d174d?style=flat-square)](docs/README.md)
+  [![Agentes IA](https://img.shields.io/badge/Agentes%20IA-117-243b63?style=flat-square)](docs/COMO_FUNCIONA.md)
+  [![Stack](https://img.shields.io/badge/Stack-OpenCode%20%C2%B7%20OpenRouter%20%C2%B7%20Terraform-101828?style=flat-square)](docs/ARQUITECTURA.md)
+  [![Web](https://img.shields.io/badge/Web-multinube%20%2B%20Docker%20local-e02878?style=flat-square)](docs/DESPLIEGUE_MULTINUBE.md)
+  [![Pilotos](https://img.shields.io/badge/Pilotos-3%20cupos%20abiertos-be185d?style=flat-square)](#programa-piloto)
+  [![CI](https://img.shields.io/badge/CI-calidad%20del%20repo-9d174d?style=flat-square)](../../actions)
+
+  <h3>Ciberseguridad y soporte IT de nivel enterprise, con alcance y presupuesto a medida.</h3>
+
+  <p>
+    <strong>Bruce IT Support IA</strong> es una agencia de ciberseguridad y soporte IT
+    <strong>operada por agentes de IA</strong> y supervisada por humanos en las decisiones críticas.
+    Encontramos y corregimos riesgos reales en aplicaciones, infraestructura y operación diaria de
+    empresas y estudios profesionales hispanohablantes — con evidencia verificada, entregables claros y presupuesto a medida.
+  </p>
+</div>
 
 **Precios a solicitud:** [Solicitar propuesta y precios ↗](https://github.com/flechablanca19/BruceITSupportIA/issues/new/choose)
 
@@ -8,7 +26,7 @@
 
 ## 🚀 Estado actual
 
-- **Commit:** `787a449` — versión limpia y squashed (sin commits PYME/precios antiguos)
+- **Versión:** `main` — web multinube, vista previa local sin Terraform y validadores en CI
 - **CI:** ✅ `Calidad del repositorio` pasando en todos los pushes
 - **Sin PYME/SMB:** Zero menciones en tracked files ni en historia de Git
 - **Precios:** `PRECIOS.local.md` (local, ignorado por git) — se comparten a solicitud por issue
@@ -45,9 +63,22 @@ Estamos abriendo **3 cupos piloto** para empresas y estudios profesionales que q
 - **Solicitar diagnóstico:** [abrí un issue con el formulario guiado](https://github.com/flechablanca19/BruceITSupportIA/issues/new/choose). Es público, así que no incluyas información confidencial.
 - **Consulta privada o NDA:** escribile a [@flechablanca19](https://github.com/flechablanca19) por GitHub.
 
+<details>
+<summary><strong>Ver roadmap de 90 días y proyección de ingresos</strong></summary>
+
+<br>
+
+![Roadmap de 90 días](docs/assets/roadmap-90-dias.svg)
+
+![Proyección de ingresos recurrentes](docs/assets/ingresos.svg)
+
+</details>
+
 ---
 
 ## Cómo trabajamos
+
+![Flujo del cliente: de lead a suscripción en 6 etapas](docs/assets/flujo-cliente.svg)
 
 1. **Diagnóstico** — llamada de 30 min y mini-scan pasivo de documentación y stack.
 2. **Propuesta y autorización** — SOW, NDA y carta de autorización firmados antes de tocar cualquier sistema.
@@ -59,6 +90,18 @@ Estamos abriendo **3 cupos piloto** para empresas y estudios profesionales que q
 ---
 
 ## Arquitectura
+
+![Arquitectura de Bruce IT Support IA](docs/assets/arquitectura.svg)
+
+OpenCode orquesta agentes, skills y servidores MCP; las herramientas especializadas ejecutan el trabajo técnico; **OpenRouter** y Terraform gobiernan la capa LLM (keys por cliente, guardrails y presupuestos). FreeLLMAPI se usa únicamente en desarrollo local, nunca con datos de clientes.
+
+## Equipo de agentes
+
+![Organigrama de agentes de Bruce IT Support IA](docs/assets/organigrama-agentes.svg)
+
+**117 agentes activos** en 8 departamentos: Engineering (67), Security (12), Design (10), Sales (9), Project Management (7), Product (6), Finance (5) y Research (1). El fundador actúa como único responsable humano (*Human in the Loop*): firma contratos y autorizaciones, aprueba gastos y valida cada entrega.
+
+## Stack tecnológico
 
 Construimos sobre herramientas open source y servicios con uso comercial permitido (MIT / Apache-2.0). Versiones exactas, comandos y notas de reproducción en [docs/INSTALACION.md](docs/INSTALACION.md).
 
