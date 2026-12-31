@@ -1,145 +1,258 @@
-# Bruce IT Support IA
+# Bruce IT Support IA — Página Web Interactiva
 
-**Ciberseguridad y soporte IT de nivel enterprise para empresas y estudios profesionales:** auditorías verificadas y Ciber-Soporte mensual operados por agentes IA + supervisión humana.
+**URL publicada:** `https://flechablanca19.github.io/BruceITSupportIA/`
 
-**Precios a solicitud:** [Solicitar propuesta y precios ↗](https://github.com/flechablanca19/BruceITSupportIA/issues/new/choose)
+Esta es la landing page interactiva de **Bruce IT Support IA**, una agencia de ciberseguridad y soporte IT operada por agentes IA con supervisión humana. La página está optimizada para GitHub Pages (autohost) y incluye:
 
----
-
-## 🚀 Estado actual
-
-- **Commit:** `787a449` — versión limpia y squashed (sin commits PYME/precios antiguos)
-- **CI:** ✅ `Calidad del repositorio` pasando en todos los pushes
-- **Sin PYME/SMB:** Zero menciones en tracked files ni en historia de Git
-- **Precios:** `PRECIOS.local.md` (local, ignorado por git) — se comparten a solicitud por issue
-- **Topics:** `ai-agents, business, cybersecurity, it-support, latam, mcp, opencode, openrouter, security-audit, spain, terraform`
-
----
-
-## ¿Qué vendemos?
-
-Bruce IT Support IA es una agencia de ciberseguridad y soporte IT operada por **agentes de IA** y supervisada por un humano responsable (HITL) en decisiones críticas. Encontramos y corregimos riesgos reales en aplicaciones, infraestructura y operación diaria de **empresas y estudios profesionales hispanohablantes** — con evidencia verificada, entregables claros y presupuesto a medida.
-
-> **No publicamos precios en el repositorio.** Cada alcance se cotiza según activos, criticidad y plazos. [Solicitá la lista de precios o una propuesta →](https://github.com/flechablanca19/BruceITSupportIA/issues/new/choose)
+- Diseño responsive con modo claro/oscuro
+- Autodiagnóstico interactivo (6 preguntas, resultados en tiempo real)
+- Tarjetas de servicio con badges y enlaces a propuestas
+- Sección FAQ collapsable
+- Formulario de contacto con GitHub Issues
+- Animaciones y transiciones suaves
+- JSON-LD y metadatos SEO completos
+- Open Graph y Twitter Cards para redes sociales
 
 ---
 
-## Servicios
+## 🛠️ Tecnologías
 
-| Servicio | Para quién | Qué incluye | Plazo |
-|---|---|---|---|
-| **Auditoría Express** | Empresas y estudios que necesitan saber si su app es segura | Revisión estática, CVEs del stack, top riesgos y fixes priorizados | 1–2 semanas |
-| **Auditoría Completa** | Apps con datos sensibles o clientes enterprise | 6 fases de auditoría, pentest en staging, verificación independiente y re-test | 3–4 semanas |
-| **Ciber-Soporte** *(suscripción)* | Empresas sin equipo IT/seguridad interno | Monitorización CVE, alertas EPSS/KEV, soporte N1/N2, parches e informe mensual | Mensual |
-| **Evaluación de Agentes IA** | Empresas que automatizan con agentes | QA de calidad, seguridad, solapamiento e impacto con SkillEvaluator | 1–2 semanas |
-| **Taller IA segura** | Dirección y equipos | Alfabetización en IA y seguridad con demo práctica | 1 día |
-
-> **¿No sabés qué necesitás?** [Pedí un diagnóstico](#programa-piloto) sin costo y te recomendamos el alcance mínimo suficiente.
-
----
-
-## Programa piloto
-
-Estamos abriendo **3 cupos piloto** para empresas y estudios profesionales que quieran una primera **Auditoría Express** con condiciones preferenciales a consultar, a cambio de feedback y un caso de éxito anonimizado.
-
-- **Solicitar diagnóstico:** [abrí un issue con el formulario guiado](https://github.com/flechablanca19/BruceITSupportIA/issues/new/choose). Es público, así que no incluyas información confidencial.
-- **Consulta privada o NDA:** escribile a [@flechablanca19](https://github.com/flechablanca19) por GitHub.
-
----
-
-## Cómo trabajamos
-
-1. **Diagnóstico** — llamada de 30 min y mini-scan pasivo de documentación y stack.
-2. **Propuesta y autorización** — SOW, NDA y carta de autorización firmados antes de tocar cualquier sistema.
-3. **Ejecución con agentes** — auditoría en 6 fases, pentest en staging y enriquecimiento CVE.
-4. **Verificación y QA** — validación adversarial, verificador independiente y revisión humana.
-5. **Entrega** — informes ejecutivo y técnico, plan de remediación priorizado y sesión de cierre.
-6. **Acompañamiento** — Ciber-Soporte mensual con monitorización continua y re-test de fixes.
-
----
-
-## Arquitectura
-
-Construimos sobre herramientas open source y servicios con uso comercial permitido (MIT / Apache-2.0). Versiones exactas, comandos y notas de reproducción en [docs/INSTALACION.md](https://github.com/flechablanca19/BruceITSupportIA/blob/main/docs/INSTALACION.md).
-
-| Componente | Rol en la operación |
+| Capa | Tecnología |
 |---|---|
-| [OpenCode](https://opencode.ai) | Orquestador de agentes, skills, permisos y MCP |
-| [agency-agents](https://github.com/msitarzewski/agency-agents) | 117 subagentes especializados en 8 departamentos |
-| [security-audit-skill](https://github.com/cloudflare/security-audit-skill) | Workflow de auditoría en 6 fases con validación adversarial |
-| [Strix](https://github.com/usestrix/strix) | Pentesting autónomo en sandbox Docker (solo con autorización) |
-| [cve-mcp-server](https://github.com/mukul975/cve-mcp-server) | 28 herramientas de inteligencia CVE vía MCP |
-| [markitdown](https://github.com/microsoft/markitdown) | Conversión de PDFs, Office, HTML y documentos a Markdown |
-| [SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) | QA de calidad, seguridad e impacto de skills y agentes |
-| [Terraform + OpenRouter](https://github.com/OpenRouterTeam/terraform-provider-openrouter) | Keys, guardrails, workspaces y presupuestos como código |
-| [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) | Gateway LLM solo para desarrollo local (nunca producción) |
+| **Estructura** | HTML5 semántico |
+| **Estilos** | CSS personalizado con variables CSS (archivo `assets/site.css`) |
+| **Interactividad** | JavaScript vanilla (`assets/site.js`) |
+| **SEO** | JSON-LD incrustado, meta tags Open Graph, Twitter Cards |
+| **Hosting** | GitHub Pages (branch `main`, folder `/(root)` o `/web`) |
 
 ---
 
-## Seguridad y ética
-
-- **Autorización escrita obligatoria** para cualquier prueba activa (pentest, escaneo, explotación controlada), con alcance, objetivos y ventana horaria definidos.
-- **Human in the Loop** en contratos, autorizaciones, cambios críticos, gastos y entregas.
-- **Datos de clientes solo en producción** (OpenRouter con guardrails). FreeLLMAPI queda restringido a desarrollo con datos sintéticos.
-- **Verificación independiente**: nada se reporta como confirmado sin evidencia reproducible.
-- **Divulgación responsable**: ver [SECURITY.md](https://github.com/flechablanca19/BruceITSupportIA/blob/main/SECURITY.md).
-
----
-
-## Estructura del repositorio
+## 📁 Estructura de la web
 
 ```text
-BruceITSupportIA/
-├── .github/                # workflows CI, plantillas de issues y PRs
-├── docs/                   # documentación completa y diagramas SVG
-├── infra/terraform/        # provider OpenRouter como IaC
-├── scripts/                # setup, verificación y scripts auxiliares
-├── .editorconfig
-├── .env.example            # variables de entorno (nunca commitear valores reales)
-├── CHANGELOG.md
-├── CODE_OF_CONDUCT.md
-├── LICENSE                 # contenido propio: Licencia MIT
-├── README.md               # esta página — carta de presentación
-├── SECURITY.md             # política de seguridad y reporte responsable
-├── THIRD_PARTY_LICENSES.md # licencias de los 8 proyectos de terceros
-├── opencode.json           # configuración MCP local
-└── PRECIOS.local.md        # precios completos (local, ignorado por git)
+web/
+├── index.html          # Página principal (SPA de una sola vista)
+├── README.md           # Este archivo — documentación de despliegue
+├── startup-onepager.html  # One-pager visual para compartir
+├── .gitignore
+├── .htaccess           # Redirecciones y configuración del servidor
+├── assets/
+│   ├── site.css        # Estilos con variables de marca
+│   ├── site.js         # JavaScript interactivo (formulario, autodiagnóstico)
+│   ├── logo.svg        # Isotipo BRUCE (favicon y branding)
+│   ├── banner-bruce.svg # Banner del README principal
+│   ├── arquitectura.svg   # Diagrama técnico
+│   ├── flujo-cliente.svg  # Flujo de 6 etapas
+│   ├── organigrama-agentes.svg # Organigrama
+│   ├── roadmap-90-dias.svg # Plan de 90 días
+│   ├── ingresos.svg      # Proyección de ingresos
+│   ├── social-preview.png # Imagen 1280×640 para compartir
+│   ├── bruce-proteccion-blanco.png # Logo claro
+│   └── bruce-proteccion-oscuro.png # Logo oscuro
 ```
-
-> `repos/`, `.opencode/agents/` y `.opencode/skills/` no se versionan: se reconstruyen localmente con `./scripts/setup.sh`.
 
 ---
 
-## Reproducir el entorno
+## 🚀 Despliegue en GitHub Pages (autohost)
 
-Requisitos: `git`, `curl`, `python3`, `uv` (se instala si falta), **Docker** (para Strix y FreeLLMAPI) y **Node/npm** (solo para FreeLLMAPI).
+### Opción A: Desplegar desde el repositorio raíz
+
+1. Asegurate de tener el `index.html` y la carpeta `assets/` en el directorio raíz del repositorio (o en `/web` si configuras el branch source).
+2. Ve a **Settings → Pages** en GitHub.
+3. Source: `Branch: main` / `Folder: /(root)` (dejar en root).
+4. El sitio quedará disponible en `https://<tu-usuario>.github.io/<repo>/`.
+
+### Opción B: Desplegar desde la carpeta `/web`
+
+1. En **Settings → Pages**, seleccionar:
+   - Source: `Branch: main` / `Folder: /web`
+2. El sitio quedará en `https://flechablanca19.github.io/BruceITSupportIA/`.
+3. **Importante:** El `.htaccess` en `/web/` ya incluye redirecciones para que los enlaces internos funcionen correctamente.
+
+### URL canónica
+
+El sitio está configurado con canonical en `<head>`:
+
+```html
+<link rel="canonical" href="https://flechablanca19.github.io/BruceITSupportIA/">
+```
+
+---
+
+## 🎨 Branding y diseño
+
+### Paleta de colores (CSS variables)
+
+Definidas en `assets/site.css` --root:
+
+| Variable | Valor | Uso |
+|---|---|---|
+| `--brand` | `#E02878` | Magenta principal (enlaces, botones) |
+| `--brand-dark` | `#BE185D` | Morado oscuro (hover) |
+| `--navy` | `#101828` | Azul navy (fondo, encabezados) |
+| `--ink` | `#101828` | Color de texto principal |
+| `--bg` | `#F8F8F8` | Fondo general |
+| `--card` | `#FFFFFF` | Tarjetas y cards |
+| `--mint` | `#0E9F6E` | Verde secundario (estados positivos) |
+| `--amber` | `#D97706` | Ámbar (advertencias) |
+
+### Logos y assets
+
+- `assets/logo.svg` — Isotipo cuadrado (usado como `favicon` y `og:logo`)
+- `assets/banner-bruce.svg` — Banner del README (no usar en la web, solo en README.md principal)
+- `assets/social-preview.png` — 1280×640 para compartir en redes
+- `assets/bruce-proteccion-oscuro.png` — Para fondos oscuros
+- `assets/bruce-proteccion-blanco.png` — Para fondos claros
+
+---
+
+## 📦 Scripts y validaciones
+
+Los scripts del repositorio validan el estado de la web:
 
 ```bash
+# Validar JSON, SVG, enlaces y secretos
+python3 scripts/check-repo.py
+
+# Validar docs/ y web/ (anclas, recursos, JSON-LD)
+python3 scripts/check-site.py
+
+# Validar paquete web (20 archivos, HTML, anclas)
+python3 scripts/check-web.py
+
+# Prueba de humo HTTP (servir web/ en local)
+python3 scripts/check-web.py --smoke
+
+# Sintaxis Bash
+bash -n scripts/*.sh
+
+# Compilación Python
+py_compile scripts/*.py
+```
+
+El workflow pasa todas las validaciones above antes de cada push a `main`.
+
+---
+
+## ⚙️ Configuración del formulario de autodiagnóstico
+
+El formulario en `index.html#autodiagnostico` usa JavaScript vanilla (`site.js`) para:
+
+1. Validar las 6 preguntas en tiempo real
+2. Calcular un score de exposición (0-12)
+3. Mostrar un nivel (Baja/Media/Alta)
+4. Mostrar un servicio sugerido
+5. Permitir copiar un resumen para pegarlo en un issue de GitHub
+6. Enviar al usuario a la página de selección de proposals
+
+Los datos se procesan completamente en el navegador — **no se envían** ni se guardan en el servidor.
+
+---
+
+## 📄 Metadatos SEO
+
+La página incluye JSON-LD estructurado (`<script type="application/ld+json">`) con:
+
+- `Organization` — Bruce IT Support IA
+- `WebSite` — Página web con datos de contacto y servicios
+- `Service` — 5 servicios: Auditoría Express, Auditoría Completa, Ciber-Soporte, Evaluación de Agentes IA, Taller IA segura
+- `FAQPage` — 6 preguntas frecuentes
+- `sameAs` — Enlace al repositorio de GitHub
+
+Los meta tags Open Graph y Twitter Cards aseguran que el contenido se vea bien al compartirse:
+
+```html
+<meta property="og:title" content="Bruce IT Support IA — Ciberseguridad y soporte IT con evidencia verificable">
+<meta property="og:description" content="Auditorías verificadas, Ciber-Soporte mensual y evaluación de agentes IA. Precios a solicitud.">
+<meta property="og:image" content="https://flechablanca19.github.io/BruceITSupportIA/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://flechablanca19.github.io/BruceITSupportIA/assets/social-preview.png">
+```
+
+---
+
+## 🔧 Personalización
+
+### Cambiar colores
+
+Modificar las variables CSS en `assets/site.css` --root. Los colores principales son:
+
+- `--brand: #E02878` (magenta principal)
+- `--navy: #101828` (azul navy)
+- `--ink: #101828` (texto)
+
+### Agregar nuevos servicios
+
+En `index.html`, añadir un nuevo `article.service-card` dentro de `<div class="services-grid">` siguiendo el mismo patrón. Cada card tiene:
+
+- `.badge` — etiqueta "One-off" o "Suscripción"
+- `.service-foot` — plazo y enlace a issue de plantilla
+
+### Modificar el formulario de autodiagnóstico
+
+Editar `index.html#autodiagnostico` para:
+
+- Agregar/quitar preguntas (fieldset.question)
+- Cambiar los rangos de score y niveles
+- Modificar la lógica en `site.js` (la función `calcularDiagnostico`)
+
+### Cambiar la imagen social
+
+Reemplazar `assets/social-preview.png` por una nueva imagen 1280×640. La URL canónica es `https://flechablanca19.github.io/BruceITSupportIA/assets/social-preview.png`.
+
+---
+
+## 📦 Scripts relacionados
+
+| Script | Propósito |
+|---|---|
+| `scripts/check-repo.py` | Valida JSON, SVG, enlaces, secretos (167 archivos) |
+| `scripts/check-site.py` | Valida docs/ y web/ (anclas, recursos, JSON-LD) |
+| `scripts/check-web.py` | Valida paquete web (20 archivos) |
+| `scripts/check-web.py --smoke` | Prueba HTTP sirviendo web/ en local |
+| `bash -n scripts/*.sh` | Sintaxis de scripts Bash |
+| `py_compile scripts/*.py` | Compilación Python |
+
+---
+
+## 📜 Licencia
+
+El contenido propio de esta página (documentación, código HTML/CSS/JS, diagramas SVG) se publica bajo **Licencia MIT**. Las herramientas y repositorios de terceros conservan sus propias licencias; ver `THIRD_PARTY_LICENSES.md`.
+
+Los issues de GitHub son públicos: **no incluir credenciales ni datos de clientes** en los formularios.
+
+---
+
+## 📡 URLs útiles
+
+| Recurso | URL |
+|---|---|
+| **Sitio publicado** | `https://flechablanca19.github.io/BruceITSupportIA/` |
+| **Repositorio GitHub** | `https://github.com/flechablanca19/BruceITSupportIA` |
+| **Issues / Propuestas** | `https://github.com/flechablanca19/BruceITSupportIA/issues/new/choose` |
+| **API JSON-LD** | `https://flechablanca19.github.io/BruceITSupportIA/index.html` (incrustado en head) |
+| **Social preview** | `https://flechablanca19.github.io/BruceITSupportIA/assets/social-preview.png` |
+| **Favicon** | `https://flechablanca19.github.io/BruceITSupportIA/assets/logo.svg` |
+
+---
+
+## 🛠️ Desarrollo local
+
+```bash
+# 1. Clonar el repositorio
 git clone https://github.com/flechablanca19/BruceITSupportIA.git
 cd BruceITSupportIA
 
-cp .env.example .env          # completar claves: OpenRouter, Strix, threat intel (opcional)
-./scripts/setup.sh            # clona repos, instala CLIs, agentes, skill, Terraform y FreeLLMAPI
-./scripts/verify-install.sh   # healthcheck completo del stack
+# 2. Servir la carpeta web/ en local (usando Python)
+python3 -m http.server 8000 --directory web/
+
+# 3. Abrir en navegador
+open http://localhost:8000
+
+# 4. Validar el repositorio
+python3 scripts/check-repo.py
+python3 scripts/check-site.py
+python3 scripts/check-web.py --smoke
 ```
 
-Opciones de `setup.sh`: `--skip-freellmapi` (no levantar el gateway de desarrollo) y `--upgrade` (reinstalar CLIs).
-
-### Vista previa local de esta web (sin Terraform)
-
-Desde la raíz del repositorio, sin credenciales de nube ni Terraform:
-
-```bash
-./scripts/servir-web.sh                    # Python en http://127.0.0.1:8080/
-./scripts/servir-web.sh --motor docker     # Nginx con Docker directo
-python3 scripts/check-web.py --smoke       # validación + prueba de humo HTTP
-./scripts/instalar-web.sh --solo-local     # asistente, opción de vista previa local
-```
-
-`servir-web.sh` elige el siguiente puerto libre si 8080 está ocupado, desactiva la caché y usa `index.html` como fallback. Terraform es solo para publicar en la nube o administrar Docker como infraestructura.
-
----
-
-## Licencia
-
-El contenido propio de este repositorio (documentación, diagramas, configuración, scripts y plantillas) se publica bajo [Licencia MIT](https://github.com/flechablanca19/BruceITSupportIA/blob/main/LICENSE). Las herramientas y repositorios de terceros conservan sus propias licencias; ver [THIRD_PARTY_LICENSES.md](https://github.com/flechablanca19/BruceITSupportIA/blob/main/THIRD_PARTY_LICENSES.md).
+Los cambios en `web/` se reflejan al hacer push a `main` y el workflow de CI se ejecuta automáticamente.
