@@ -1,0 +1,80 @@
+name: Desplegar web (multinube)
+
+on:
+  workflow_dispatch:
+    inputs:
+      cloud:
+        description: "Nube destino"
+        required: true
+        default: "aws"
+        type: choice
+        options:
+          - aws
+          - azure
+          - gcp
+          - digitalocean
+          - huawei
+          - all
+      action:
+        description: "Acción de Terraform"
+        required: true
+        default: "plan"
+        type: choice
+        options:
+          - plan
+          - apply
+          - destroy
+      domain_name:
+        description: "Dominio personalizado opcional (aws, gcp y digitalocean)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  aws:
+    if: ${{ inputs.cloud == 'aws' || inputs.cloud == 'all' }}
+    uses: ./.github/workflows/_terraform-cloud.yml
+    with:
+      cloud: aws
+      action: ${{ inputs.action }}
+      domain_name: ${{ inputs.domain_name }}
+    secrets: inherit
+
+  azure:
+    if: ${{ inputs.cloud == 'azure' || inputs.cloud == 'all' }}
+    uses: ./.github/workflows/_terraform-cloud.yml
+    with:
+      cloud: azure
+      action: ${{ inputs.action }}
+      domain_name: ${{ inputs.domain_name }}
+    secrets: inherit
+
+  gcp:
+    if: ${{ inputs.cloud == 'gcp' || inputs.cloud == 'all' }}
+    uses: ./.github/workflows/_terraform-cloud.yml
+    with:
+      cloud: gcp
+      action: ${{ inputs.action }}
+      domain_name: ${{ inputs.domain_name }}
+    secrets: inherit
+
+  digitalocean:
+    if: ${{ inputs.cloud == 'digitalocean' || inputs.cloud == 'all' }}
+    uses: ./.github/workflows/_terraform-cloud.yml
+    with:
+      cloud: digitalocean
+      action: ${{ inputs.action }}
+      domain_name: ${{ inputs.domain_name }}
+    secrets: inherit
+
+  huawei:
+    if: ${{ inputs.cloud == 'huawei' || inputs.cloud == 'all' }}
+    uses: ./.github/workflows/_terraform-cloud.yml
+    with:
+      cloud: huawei
+      action: ${{ inputs.action }}
+      domain_name: ${{ inputs.domain_name }}
+    secrets: inherit

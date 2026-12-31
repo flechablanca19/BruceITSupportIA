@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# BruceITSupportIA · bootstrap reproducible del stack
+# Bruce IT Support IA · bootstrap reproducible del stack
 # -----------------------------------------------------------------------------
 # Clona los 8 repositorios, instala las herramientas, configura los 117
 # agentes y la skill de auditoría, prepara Terraform y levanta FreeLLMAPI

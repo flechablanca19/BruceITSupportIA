@@ -1,4 +1,4 @@
-# Instalación — BruceITSupportIA
+# Instalación — Bruce IT Support IA
 
 Fecha de instalación: **2026-12-30**. Entorno: Linux x86_64, Python 3.13, uv 0.13, Node 22, npm 10, Docker 29.
 
@@ -94,6 +94,8 @@ Para validar la salud del **repositorio** (enlaces, JSON, SVG, YAML y ausencia d
 
 ```bash
 python3 scripts/check-repo.py
+python3 scripts/check-site.py   # landing publicada en docs/
+python3 scripts/check-web.py    # paquete desplegable en web/
 ```
 
 ## 5. Estructura de configuración OpenCode

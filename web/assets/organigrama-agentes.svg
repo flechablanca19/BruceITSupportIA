@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Organigrama de agentes de Bruce IT Support IA">
+  <defs>
+    <style>
+      text { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #101828; }
+      .title { font-size: 30px; font-weight: 800; }
+      .sub { font-size: 14.5px; fill: #5f6b7e; }
+      .h { font-size: 15.5px; font-weight: 700; }
+      .b { font-size: 11.5px; fill: #475467; }
+      .small { font-size: 10.5px; fill: #5f6b7e; }
+      .pill { font-size: 11px; font-weight: 800; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="800" fill="#f8f7fa"/>
+  <text x="40" y="48" class="title">Organigrama · Una empresa operada por agentes</text>
+  <text x="40" y="74" class="sub">117 subagentes activos en OpenCode, coordinados por un fundador humano (HITL)</text>
+
+  <!-- founder -->
+  <rect x="420" y="104" width="360" height="66" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="600" y="131" text-anchor="middle" class="h">Fundador · HITL</text>
+  <text x="600" y="152" text-anchor="middle" class="b">contratos · autorizaciones · entregas · gastos &gt; USD 100</text>
+
+  <line x1="600" y1="170" x2="600" y2="208" stroke="#5f6b7e" stroke-width="1.8"/>
+
+  <!-- orchestrator -->
+  <rect x="440" y="210" width="320" height="56" rx="12" fill="#e3eaf4" stroke="#243b63" stroke-width="1.8"/>
+  <text x="600" y="234" text-anchor="middle" class="h">OpenCode · Orquestador</text>
+  <text x="600" y="253" text-anchor="middle" class="b">enruta tareas, permisos y contexto a los subagentes</text>
+
+  <!-- connector bus at y=498 between rows -->
+  <line x1="600" y1="266" x2="600" y2="498" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="165" y1="498" x2="1035" y2="498" stroke="#94a3b8" stroke-width="1.8"/>
+  <!-- drops to row 1 -->
+  <line x1="165" y1="498" x2="165" y2="340" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="455" y1="498" x2="455" y2="340" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="745" y1="498" x2="745" y2="340" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="1035" y1="498" x2="1035" y2="340" stroke="#94a3b8" stroke-width="1.8"/>
+  <!-- drops to row 2 -->
+  <line x1="165" y1="498" x2="165" y2="530" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="455" y1="498" x2="455" y2="530" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="745" y1="498" x2="745" y2="530" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="1035" y1="498" x2="1035" y2="530" stroke="#94a3b8" stroke-width="1.8"/>
+
+  <!-- ROW 1 -->
+  <!-- Engineering -->
+  <rect x="40" y="340" width="250" height="136" rx="12" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.5"/>
+  <text x="56" y="368" class="h">Engineering</text>
+  <rect x="212" y="350" width="62" height="24" rx="12" fill="#fce7f3" stroke="#f9a8d4"/>
+  <text x="243" y="366" text-anchor="middle" class="pill" style="fill:#9d174d">67</text>
+  <text x="56" y="392" class="b">Backend, frontend, DevOps, IA y cloud</text>
+  <text x="56" y="410" class="b">Construye producto y ejecuta delivery</text>
+  <text x="56" y="436" class="small">markitdown · OpenCode</text>
+  <text x="56" y="456" class="small">Módulos de servicio y automatizaciones</text>
+
+  <!-- Security -->
+  <rect x="330" y="340" width="250" height="136" rx="12" fill="#ffffff" stroke="#be185d" stroke-width="1.5"/>
+  <text x="346" y="368" class="h">Security</text>
+  <rect x="502" y="350" width="62" height="24" rx="12" fill="#fce7f3" stroke="#be185d"/>
+  <text x="533" y="366" text-anchor="middle" class="pill" style="fill:#831843">12</text>
+  <text x="346" y="392" class="b">AppSec · pentest · threat intel · GRC</text>
+  <text x="346" y="410" class="b">Corazón de las auditorías</text>
+  <text x="346" y="436" class="small">security-audit · strix · cve-mcp</text>
+  <text x="346" y="456" class="small">Findings verificados + fixes mínimos</text>
+
+  <!-- Product -->
+  <rect x="620" y="340" width="250" height="136" rx="12" fill="#ffffff" stroke="#8fa3c4" stroke-width="1.5"/>
+  <text x="636" y="368" class="h">Product</text>
+  <rect x="792" y="350" width="62" height="24" rx="12" fill="#e3eaf4" stroke="#8fa3c4"/>
+  <text x="823" y="366" text-anchor="middle" class="pill" style="fill:#1e2a44">6</text>
+  <text x="636" y="392" class="b">Discovery, roadmap, specs y métricas</text>
+  <text x="636" y="410" class="b">Convierte necesidades en oferta</text>
+  <text x="636" y="436" class="small">markitdown · OpenCode</text>
+  <text x="636" y="456" class="small">Plantillas y definición de servicios</text>
+
+  <!-- Design -->
+  <rect x="910" y="340" width="250" height="136" rx="12" fill="#ffffff" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="926" y="368" class="h">Design</text>
+  <rect x="1082" y="350" width="62" height="24" rx="12" fill="#fdf2f8" stroke="#f472b6"/>
+  <text x="1113" y="366" text-anchor="middle" class="pill" style="fill:#9d174d">10</text>
+  <text x="926" y="392" class="b">UI/UX, design systems y marca</text>
+  <text x="926" y="410" class="b">Informes y entregables visuales</text>
+  <text x="926" y="436" class="small">OpenCode</text>
+  <text x="926" y="456" class="small">Experiencia de cliente y presentaciones</text>
+
+  <!-- ROW 2 -->
+  <!-- PM -->
+  <rect x="40" y="530" width="250" height="136" rx="12" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="56" y="558" class="h">Project Management</text>
+  <rect x="212" y="540" width="62" height="24" rx="12" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="243" y="556" text-anchor="middle" class="pill" style="fill:#92400e">7</text>
+  <text x="56" y="582" class="b">Planes, riesgos y coordinación</text>
+  <text x="56" y="600" class="b">Seguimiento de entregas y plazos</text>
+  <text x="56" y="626" class="small">OpenCode</text>
+  <text x="56" y="646" class="small">Un runbook por cliente</text>
+
+  <!-- Finance -->
+  <rect x="330" y="530" width="250" height="136" rx="12" fill="#ffffff" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="346" y="558" class="h">Finance</text>
+  <rect x="502" y="540" width="62" height="24" rx="12" fill="#fce7f3" stroke="#f472b6"/>
+  <text x="533" y="556" text-anchor="middle" class="pill" style="fill:#9d174d">5</text>
+  <text x="346" y="582" class="b">Pricing, forecast y control de costes</text>
+  <text x="346" y="600" class="b">Margen por entrega y presupuesto LLM</text>
+  <text x="346" y="626" class="small">Terraform · budgets OpenRouter</text>
+  <text x="346" y="646" class="small">Control de gasto &gt; USD 100 (HITL)</text>
+
+  <!-- Sales -->
+  <rect x="620" y="530" width="250" height="136" rx="12" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.5"/>
+  <text x="636" y="558" class="h">Sales</text>
+  <rect x="792" y="540" width="62" height="24" rx="12" fill="#fdf2f8" stroke="#f9a8d4"/>
+  <text x="823" y="556" text-anchor="middle" class="pill" style="fill:#9d174d">9</text>
+  <text x="636" y="582" class="b">Prospección, propuestas y CRM</text>
+  <text x="636" y="600" class="b">Outbound y seguimiento de leads</text>
+  <text x="636" y="626" class="small">markitdown · agency-agents</text>
+  <text x="636" y="646" class="small">Propuestas a partir de documentos</text>
+
+  <!-- Research -->
+  <rect x="910" y="530" width="250" height="136" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="926" y="558" class="h">Research</text>
+  <rect x="1082" y="540" width="62" height="24" rx="12" fill="#f1f0f4" stroke="#94a3b8"/>
+  <text x="1113" y="556" text-anchor="middle" class="pill" style="fill:#334155">1</text>
+  <text x="926" y="582" class="b">Inteligencia CVE y de mercado</text>
+  <text x="926" y="600" class="b">Contexto para propuestas y amenazas</text>
+  <text x="926" y="626" class="small">cve-mcp-server</text>
+  <text x="926" y="646" class="small">Monitorización continua de fuentes</text>
+
+  <!-- footer -->
+  <rect x="40" y="704" width="1120" height="66" rx="12" fill="#f1f0f4" stroke="#d6d3db" stroke-width="1.5"/>
+  <text x="58" y="730" class="h">Perfil instalado: 117 de 284 agentes</text>
+  <text x="58" y="752" class="b">On-demand: Marketing 37 · Testing 9 · Support 6 · Paid-media 7 · Specialized 59 · Game/GIS/Healthcare/Spatial (no prioritarias). Límite operativo de OpenCode ≈ 119 agentes.</text>
+</svg>

@@ -1,10 +1,10 @@
-# Operaciones y SOPs — BruceITSupportIA
+# Operaciones y SOPs — Bruce IT Support IA
 
 Procedimientos estándar para operar la startup con agentes IA. Todo lo marcado **HITL** requiere decisión/firma humana antes de continuar.
 
 ## 0. Convenciones
 
-- **Workspace**: directorio raíz del repositorio (por ejemplo `~/BruceITSupportIA`).
+- **Workspace**: directorio raíz del repositorio (por ejemplo `~/Bruce IT Support IA`).
 - **Verificación del stack**: `./scripts/verify-install.sh` (debe dar 0 FAIL).
 - **Secretos**: solo en `.env` local (chmod 600) o gestor de secretos; nunca en git, informes ni prompts.
 - **Agentes**: 117 en `.opencode/agents/`; invocar por rol (ej. "usá engineering-backend-architect…"). Mantener ≤ 119 activos.
@@ -78,7 +78,7 @@ AUTORIZACIÓN DE PRUEBAS DE SEGURIDAD
 Ciudad y fecha: ______________________
 
 El/la abajo firmante, en representación de ____________________ (el "Cliente"),
-autoriza a BruceITSupportIA a realizar pruebas de seguridad sobre los siguientes
+autoriza a Bruce IT Support IA a realizar pruebas de seguridad sobre los siguientes
 objetivos, dentro de la ventana indicada y con las limitaciones descritas:
 
 Objetivos autorizados: ______________________________________________
@@ -86,7 +86,7 @@ Ventana: desde __________ hasta __________ (zona horaria __________)
 Contacto de emergencia del Cliente: nombre, teléfono, email
 Límites y exclusiones: ______________________________________________
 
-BruceITSupportIA se compromete a: (i) usar la información solo para el alcance
+Bruce IT Support IA se compromete a: (i) usar la información solo para el alcance
 autorizado; (ii) no causar daño deliberado ni interrumpir servicios; (iii) informar
 de inmediato hallazgos críticos; (iv) custodiar la información con confidencialidad.
 

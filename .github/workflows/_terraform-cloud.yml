@@ -1,0 +1,131 @@
+name: Terraform cloud deploy (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      cloud:
+        description: "Nube del stack a ejecutar"
+        required: true
+        type: string
+      action:
+        description: "plan, apply o destroy"
+        required: true
+        type: string
+      domain_name:
+        description: "Dominio personalizado opcional"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: "${{ inputs.cloud }} / ${{ inputs.action }}"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra/terraform/site/stacks/${{ inputs.cloud }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Configurar credenciales, variables y backend opcional
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+          ARM_CLIENT_ID: ${{ secrets.ARM_CLIENT_ID }}
+          ARM_CLIENT_SECRET: ${{ secrets.ARM_CLIENT_SECRET }}
+          ARM_TENANT_ID: ${{ secrets.ARM_TENANT_ID }}
+          ARM_SUBSCRIPTION_ID: ${{ secrets.ARM_SUBSCRIPTION_ID }}
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+          GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+          DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          SPACES_ACCESS_KEY_ID: ${{ secrets.SPACES_ACCESS_KEY_ID }}
+          SPACES_SECRET_ACCESS_KEY: ${{ secrets.SPACES_SECRET_ACCESS_KEY }}
+          HUAWEICLOUD_ACCESS_KEY: ${{ secrets.HUAWEICLOUD_ACCESS_KEY }}
+          HUAWEICLOUD_SECRET_KEY: ${{ secrets.HUAWEICLOUD_SECRET_KEY }}
+          HUAWEICLOUD_PROJECT_NAME: ${{ secrets.HUAWEICLOUD_PROJECT_NAME }}
+          HUAWEICLOUD_REGION: ${{ secrets.HUAWEICLOUD_REGION }}
+          TF_BACKEND_BLOCK: ${{ secrets.TF_BACKEND_BLOCK }}
+          DOMAIN_NAME: ${{ inputs.domain_name }}
+          CLOUD: ${{ inputs.cloud }}
+        run: |
+          set -euo pipefail
+
+          add_env() {
+            local key="$1"
+            local value="${2:-}"
+            if [ -n "$value" ]; then
+              echo "$key=$value" >> "$GITHUB_ENV"
+            fi
+          }
+
+          case "$CLOUD" in
+            aws)
+              add_env AWS_ACCESS_KEY_ID "$AWS_ACCESS_KEY_ID"
+              add_env AWS_SECRET_ACCESS_KEY "$AWS_SECRET_ACCESS_KEY"
+              add_env AWS_REGION "$AWS_REGION"
+              add_env TF_VAR_domain_name "$DOMAIN_NAME"
+              ;;
+            azure)
+              add_env ARM_CLIENT_ID "$ARM_CLIENT_ID"
+              add_env ARM_CLIENT_SECRET "$ARM_CLIENT_SECRET"
+              add_env ARM_TENANT_ID "$ARM_TENANT_ID"
+              add_env ARM_SUBSCRIPTION_ID "$ARM_SUBSCRIPTION_ID"
+              ;;
+            gcp)
+              if [ -n "$GOOGLE_CREDENTIALS" ]; then
+                printf '%s' "$GOOGLE_CREDENTIALS" > "$RUNNER_TEMP/gcp-credentials.json"
+                add_env GOOGLE_APPLICATION_CREDENTIALS "$RUNNER_TEMP/gcp-credentials.json"
+              fi
+              add_env TF_VAR_gcp_project_id "$GCP_PROJECT_ID"
+              add_env TF_VAR_domain_name "$DOMAIN_NAME"
+              ;;
+            digitalocean)
+              add_env DIGITALOCEAN_TOKEN "$DIGITALOCEAN_TOKEN"
+              add_env SPACES_ACCESS_KEY_ID "$SPACES_ACCESS_KEY_ID"
+              add_env SPACES_SECRET_ACCESS_KEY "$SPACES_SECRET_ACCESS_KEY"
+              add_env TF_VAR_domain_name "$DOMAIN_NAME"
+              ;;
+            huawei)
+              add_env HUAWEICLOUD_ACCESS_KEY "$HUAWEICLOUD_ACCESS_KEY"
+              add_env HUAWEICLOUD_SECRET_KEY "$HUAWEICLOUD_SECRET_KEY"
+              add_env HUAWEICLOUD_PROJECT_NAME "$HUAWEICLOUD_PROJECT_NAME"
+              add_env HUAWEICLOUD_REGION "$HUAWEICLOUD_REGION"
+              ;;
+          esac
+
+          if [ -n "$TF_BACKEND_BLOCK" ]; then
+            printf '%s\n' "$TF_BACKEND_BLOCK" > _backend.tf
+          fi
+
+      - name: Terraform init
+        run: terraform init -input=false -reconfigure -no-color
+
+      - name: Terraform validate
+        run: terraform validate -no-color
+
+      - name: Terraform plan
+        if: ${{ inputs.action == 'plan' }}
+        run: terraform plan -input=false -no-color -out=tfplan
+
+      - name: Terraform apply
+        if: ${{ inputs.action == 'apply' }}
+        run: terraform apply -input=false -auto-approve -no-color
+
+      - name: Terraform destroy
+        if: ${{ inputs.action == 'destroy' }}
+        run: terraform destroy -input=false -auto-approve -no-color
+
+      - name: Mostrar salidas
+        if: ${{ inputs.action != 'destroy' }}
+        run: terraform output -no-color

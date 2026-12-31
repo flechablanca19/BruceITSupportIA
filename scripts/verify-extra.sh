@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# BruceITSupportIA · verificación de la ampliación (memoria y ahorro de tokens)
+# Bruce IT Support IA · verificación de la ampliación (memoria y ahorro de tokens)
 # -----------------------------------------------------------------------------
 # Chequea los 19 repos adicionales y las 4 herramientas instaladas:
 # agentmemory, codebase-memory-mcp, cost-xray y OmniRoute.

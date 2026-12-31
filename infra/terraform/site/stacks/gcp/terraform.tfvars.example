@@ -1,0 +1,10 @@
+# Copiá a terraform.tfvars (ignorado por git) y ajustá los valores.
+# Las credenciales se configuran con Application Default Credentials de Google.
+
+gcp_project_id  = "mi-proyecto-gcp"
+gcp_region      = "us-central1"
+gcp_location    = "US"
+gcp_bucket_name = "bruce-it-support-ia-site-cambiar"
+
+domain_name   = ""
+force_destroy = false

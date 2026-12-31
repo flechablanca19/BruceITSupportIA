@@ -1,4 +1,4 @@
-# Arquitectura — Startup 100% agentes IA (BruceITSupportIA)
+# Arquitectura — Startup 100% agentes IA (Bruce IT Support IA)
 
 ## Tesis
 

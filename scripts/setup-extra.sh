@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# BruceITSupportIA · ampliación del stack (memoria y ahorro de tokens)
+# Bruce IT Support IA · ampliación del stack (memoria y ahorro de tokens)
 # -----------------------------------------------------------------------------
 # Clona 19 repositorios adicionales en repos/ e instala solo las herramientas
 # de memoria/contexto/tokens: agentmemory, codebase-memory-mcp, cost-xray y

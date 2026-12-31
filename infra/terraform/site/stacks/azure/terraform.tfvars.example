@@ -1,0 +1,9 @@
+# Copiá a terraform.tfvars (ignorado por git) y ajustá los valores.
+# Las credenciales se configuran con variables de entorno de AzureRM.
+
+azure_resource_group_name  = "rg-bruce-it-support-ia"
+azure_location             = "eastus"
+azure_storage_account_name = "bruceitsupportiacambiar"
+
+enable_cdn = false
+cdn_sku    = "Standard_Microsoft"

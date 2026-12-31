@@ -1,4 +1,4 @@
-# Documentación · BruceITSupportIA
+# Documentación · Bruce IT Support IA
 
 Índice de toda la documentación de la startup. Si es tu primera vez, empezá por el [README principal](../README.md) o por [Cómo funciona la startup](COMO_FUNCIONA.md).
 
@@ -21,6 +21,7 @@
 | [INSTALACION.md](INSTALACION.md) | Qué se instaló, versiones, comandos, notas de reinstalación y uso de `setup.sh` |
 | [MEMORIA_Y_TOKENS.md](MEMORIA_Y_TOKENS.md) | Ampliación: 19 repos adicionales, herramientas de memoria y ahorro de tokens instaladas (`agentmemory`, `codebase-memory-mcp`, `cost-xray`, `OmniRoute`) |
 | [PUBLICACION_GITHUB.md](PUBLICACION_GITHUB.md) | Checklist de presentación del repositorio (descripción, topics, social preview) |
+| [DESPLIEGUE_MULTINUBE.md](DESPLIEGUE_MULTINUBE.md) | Despliegue Terraform de la web en AWS, Azure, GCP, DigitalOcean, Huawei Cloud y local con Docker (guía completa en `infra/terraform/site/README.md`) |
 | [startup-onepager.html](startup-onepager.html) | One-pager visual autocontenido para compartir con clientes o inversores |
 
 > **Precios:** no se publican en este repositorio. Se comparten a solicitud mediante un issue en GitHub ([solicitar lista de precios](https://github.com/flechablanca19/BruceITSupportIA/issues/new/choose)).

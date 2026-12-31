@@ -1,0 +1,8 @@
+# Copiá a terraform.tfvars (ignorado por git) y ajustá los valores.
+# La conexión al daemon Docker se configura en .env (ver .env.example).
+
+docker_container_name = "bruce-it-support-ia-site"
+docker_image          = "nginx:1.27-alpine"
+docker_host_port      = 8080
+docker_bind_address   = "127.0.0.1"
+restart_policy        = "unless-stopped"

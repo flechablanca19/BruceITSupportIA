@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Verificación de instalación de todo el stack BruceITSupportIA.
+# Verificación de instalación de todo el stack Bruce IT Support IA.
 # Uso: ./scripts/verify-install.sh
 set -uo pipefail
 
@@ -63,6 +63,16 @@ if [ "$code" = "200" ]; then ok "http://127.0.0.1:3011/api/ping -> 200"; else
   if [ "$code" = "200" ]; then ok "FreeLLMAPI levantado en 3011 -> 200"; else
     warn "FreeLLMAPI (dev) no responde en 3011 (HTTP ${code:-none}) — opcional, levantar con ./scripts/start-freellmapi.sh"
   fi
+fi
+
+head_ "Vista previa web local (sin Terraform)"
+if command -v python3 >/dev/null; then ok "python3 $(python3 --version 2>&1)"; else bad "python3"; fi
+if command -v curl >/dev/null; then ok "curl $(curl --version 2>&1 | head -n1)"; else bad "curl"; fi
+if [ -x scripts/servir-web.sh ]; then ok "scripts/servir-web.sh ejecutable"; else bad "scripts/servir-web.sh"; fi
+if command -v python3 >/dev/null 2>&1 && python3 scripts/check-web.py --smoke >/tmp/opencode/check-web.log 2>&1; then
+  ok "check-web.py --smoke OK"
+else
+  bad "check-web.py --smoke (ver /tmp/opencode/check-web.log)"
 fi
 
 head_ "Terraform provider OpenRouter"

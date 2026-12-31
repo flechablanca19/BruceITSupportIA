@@ -27,6 +27,22 @@ jobs:
       - name: Validar JSON, SVG, YAML, enlaces y secretos
         run: python3 scripts/check-repo.py
 
+      - name: Validar landing publicada en docs/
+        run: python3 scripts/check-site.py
+
+      - name: Validar paquete desplegable en web/
+        run: python3 scripts/check-web.py
+
+      - name: Prueba de humo HTTP del paquete web (sin Terraform)
+        run: python3 scripts/check-web.py --smoke
+
+      - name: Validar sintaxis de scripts Python
+        run: |
+          for f in scripts/*.py; do
+            python3 -m py_compile "$f"
+            echo "OK $f"
+          done
+
       - name: Validar sintaxis de scripts Bash
         run: |
           for f in scripts/*.sh; do

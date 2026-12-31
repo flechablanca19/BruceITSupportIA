@@ -1,0 +1,13 @@
+# Copiá a terraform.tfvars (ignorado por git) y ajustá los valores.
+# Las credenciales se configuran con variables de entorno de AWS.
+
+aws_region      = "us-east-1"
+aws_bucket_name = "bruce-it-support-ia-site-cambiar"
+
+domain_name = ""
+# aws_route53_zone_id = "ZXXXXXXXXXXXX"
+# aws_certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/xxxx"
+
+force_destroy     = false
+enable_versioning = false
+price_class       = "PriceClass_100"

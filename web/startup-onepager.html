@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bruce IT Support IA — Startup 100% agentes IA</title>
+  <meta name="theme-color" content="#101828">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #f8f7fa;
+      --card: #ffffff;
+      --ink: #101828;
+      --muted: #5f6b7e;
+      --line: #e6e2e8;
+      --brand: #e02878;
+      --brand-ink: #be185d;
+      --berry: #9d174d;
+      --navy: #243b63;
+      --amber: #d97706;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    a { color: var(--brand-ink); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header.nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(248, 247, 250, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; letter-spacing: -0.2px; text-decoration: none; }
+    .brand img.brand-logo { height: 34px; width: auto; display: block; }
+    .brand .brand-sep { width: 1px; height: 22px; background: var(--line); display: block; }
+    .brand .brand-name { color: var(--brand-ink); }
+    nav.links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+    nav.links a { color: var(--muted); }
+    nav.links a:hover { color: var(--ink); text-decoration: none; }
+
+    .hero {
+      padding: 56px 0 36px;
+      background: radial-gradient(900px 340px at 15% 0%, #fce7f3 0%, transparent 65%),
+                  radial-gradient(800px 320px at 90% 10%, #e8eef7 0%, transparent 65%);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--brand-ink); background: #fdf2f8; border: 1px solid #fbcfe8; padding: 6px 12px; border-radius: 999px; }
+    h1 { font-size: clamp(32px, 4.5vw, 52px); line-height: 1.08; letter-spacing: -1.2px; margin: 16px 0 14px; max-width: 880px; }
+    .lead { font-size: clamp(16px, 2vw, 20px); color: var(--muted); max-width: 780px; margin: 0 0 26px; }
+    .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip { font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 999px; background: #ffffff; border: 1px solid var(--line); color: #334155; }
+    .chip.hitl { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
+    .kpi { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    .kpi .n { font-size: 30px; font-weight: 800; letter-spacing: -0.6px; color: var(--brand); line-height: 1.1; }
+    .kpi .l { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    main { padding: 40px 0 64px; }
+    section { margin: 56px 0; scroll-margin-top: 84px; }
+    .sec-head { margin-bottom: 18px; }
+    .sec-head .tag { font-size: 11.5px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; color: var(--brand-ink); }
+    h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.6px; margin: 6px 0 8px; }
+    .sec-head p { color: var(--muted); max-width: 820px; margin: 0; font-size: 15.5px; }
+    .figure { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: 0 10px 30px rgba(16, 24, 40, 0.05); }
+    .figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .caption { font-size: 12.5px; color: var(--muted); margin-top: 10px; text-align: center; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+    .card h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -0.2px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card ul { margin: 10px 0 0; padding-left: 18px; color: #334155; font-size: 13.5px; }
+    .card li { margin: 4px 0; }
+    .card .badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; background: #fdf2f8; color: #9d174d; border: 1px solid #fbcfe8; }
+    .card.svc { border-top: 4px solid var(--brand); }
+    .card.svc:nth-child(2) { border-top-color: var(--navy); }
+    .card.svc:nth-child(3) { border-top-color: var(--berry); }
+    .card.svc:nth-child(4) { border-top-color: var(--amber); }
+    .price { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; margin: 4px 0 8px; }
+    .price small { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: step; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; position: relative; }
+    .step .num { width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 13px; font-weight: 800; display: grid; place-items: center; margin-bottom: 10px; }
+    .step h3 { font-size: 15.5px; margin: 0 0 6px; }
+    .step p { font-size: 13.5px; color: var(--muted); margin: 0; }
+    .step .hitl { position: absolute; top: 14px; right: 14px; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 13.5px; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f1f5f9; font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; color: #475569; }
+    tr:last-child td { border-bottom: none; }
+
+    .next { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .next .card { background: #101828; border-color: #243044; color: #e2e8f0; }
+    .next .card h3 { color: #ffffff; }
+    .next .card p { color: #94a3b8; }
+    .next .card code { background: #243044; color: #f9a8d4; padding: 2px 6px; border-radius: 6px; font-size: 12.5px; }
+
+    footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+    footer strong { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .steps, .next { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      nav.links { display: none; }
+    }
+    @media print {
+      header.nav { position: static; }
+      .figure { box-shadow: none; break-inside: avoid; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand"><img class="brand-logo" src="assets/bruce-proteccion-oscuro.png" alt="BRUCE Protección Digital"><span class="brand-sep"></span><span class="brand-name">IT Support IA</span></div>
+      <nav class="links">
+        <a href="index.html">Inicio</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#equipo">Equipo de agentes</a>
+        <a href="#economia">Economía</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://github.com/flechablanca19/BruceITSupportIA/issues/new/choose" target="_blank" rel="noopener">Solicitar precios ↗</a>
+        <a href="https://github.com/flechablanca19/BruceITSupportIA" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Startup 100% agentes IA · HITL</span>
+      <h1>Ciberseguridad y soporte IT de nivel enterprise, operado por agentes IA.</h1>
+      <p class="lead">Bruce IT Support IA convierte auditorías, monitorización de vulnerabilidades y soporte IT en pipelines reproducibles.
+        Cada rol de la empresa lo ejecutan agentes especializados; un fundador humano firma, autoriza y entrega.</p>
+      <div class="chips">
+        <span class="chip hitl">HITL: contratos · autorizaciones · entrega</span>
+        <span class="chip">27 repos en el stack</span>
+        <span class="chip">117 agentes activos</span>
+        <span class="chip">28 herramientas CVE vía MCP</span>
+        <span class="chip">OpenRouter + Terraform</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="n">6 fases</div><div class="l">Auditoría con verificación independiente</div></div>
+        <div class="kpi"><div class="n">3 planes</div><div class="l">Ciber-Soporte: Starter, Growth y Enterprise</div></div>
+        <div class="kpi"><div class="n">&gt; 70%</div><div class="l">Margen bruto objetivo</div></div>
+        <div class="kpi"><div class="n">≤ 10 días</div><div class="l">Entrega de auditoría Express</div></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="como-funciona">
+      <div class="sec-head">
+        <div class="tag">Cómo funciona</div>
+        <h2>Del lead a la suscripción en 6 etapas</h2>
+        <p>Cada etapa tiene un responsable claro, entradas y salidas definidas y checkpoints humanos donde el riesgo lo exige.</p>
+      </div>
+      <div class="figure">
+        <img src="assets/flujo-cliente.svg" alt="Flujo del cliente de punta a punta">
+        <div class="caption">Pipeline comercial y de entrega: pasos 3 y 5 requieren aprobación humana (HITL).</div>
+      </div>
+
+      <div class="steps" style="margin-top:16px">
+        <div class="step"><div class="num">1</div><h3>Diagnóstico</h3><p>Lead scoring automático, llamada de 30 min y mini-scan pasivo con markitdown + cve-mcp.</p></div>
+        <div class="step"><div class="num">2</div><h3>Propuesta y autorización</h3><span class="hitl">HITL</span><p>SOW, NDA y carta de autorización firmados por el fundador y el cliente antes de tocar nada.</p></div>
+        <div class="step"><div class="num">3</div><h3>Ejecución y verificación</h3><span class="hitl">HITL</span><p>security-audit-skill en 6 fases, strix en staging y cve-mcp enriqueciendo hallazgos. QA con SkillEvaluator.</p></div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="sec-head">
+        <div class="tag">Oferta</div>
+        <h2>Qué vendemos</h2>
+        <p>Recurrencia primero: suscripciones mensuales de Ciber-Soporte, con auditorías one-off como puerta de entrada. Los precios se comparten a solicitud: <a href="https://github.com/flechablanca19/BruceITSupportIA/issues/new/choose" target="_blank" rel="noopener">solicitalos en GitHub ↗</a>.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card svc">
+          <span class="badge">One-off</span>
+          <h3>Auditoría Express</h3>
+          <div class="price">Precio a solicitud</div>
+          <p>1 app/API · 1–2 semanas</p>
+          <ul><li>Revisión estática + CVEs</li><li>Top riesgos y fixes priorizados</li><li>Informe ejecutivo y técnico</li></ul>
+        </div>
+        <div class="card svc">
+          <span class="badge">One-off</span>
+          <h3>Auditoría Completa</h3>
+          <div class="price">Precio a solicitud</div>
+          <p>Código + infra + pentest · 3–4 semanas</p>
+          <ul><li>6 fases con verificación independiente</li><li>strix en staging autorizado</li><li>Re-test incluido</li></ul>
+        </div>
+        <div class="card svc">
+          <span class="badge">Suscripción</span>
+          <h3>Ciber-Soporte</h3>
+          <div class="price">Precio a solicitud</div>
+          <p>Monitorización + soporte N1/N2</p>
+          <ul><li>Alertas CVE con EPSS/KEV</li><li>Informe mensual y SLA</li><li>Starter / Growth / Enterprise</li></ul>
+        </div>
+        <div class="card svc">
+          <span class="badge">One-off</span>
+          <h3>Evaluación de Agentes IA</h3>
+          <div class="price">Precio a solicitud</div>
+          <p>QA de skills y agentes con SkillEvaluator</p>
+          <ul><li>Calidad, seguridad y solapamiento</li><li>Score + hallazgos</li><li>Plan de mejora</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquitectura">
+      <div class="sec-head">
+        <div class="tag">Tecnología</div>
+        <h2>Arquitectura del stack</h2>
+        <p>OpenCode orquesta agentes, skills y MCP; herramientas especializadas ejecutan el trabajo; OpenRouter y Terraform gobiernan la capa LLM.</p>
+      </div>
+      <div class="figure">
+        <img src="assets/arquitectura.svg" alt="Diagrama de arquitectura de Bruce IT Support IA">
+        <div class="caption">Producción siempre por OpenRouter; FreeLLMAPI solo para desarrollo local.</div>
+      </div>
+    </section>
+
+    <section id="equipo">
+      <div class="sec-head">
+        <div class="tag">Organización</div>
+        <h2>Una empresa operada por agentes</h2>
+        <p>117 subagentes de agency-agents distribuidos en 8 departamentos, coordinados por OpenCode con un fundador humano accountable.</p>
+      </div>
+      <div class="figure">
+        <img src="assets/organigrama-agentes.svg" alt="Organigrama de agentes">
+        <div class="caption">Perfil instalado: 117 de 284 agentes disponibles en el repo.</div>
+      </div>
+    </section>
+
+    <section id="economia">
+      <div class="sec-head">
+        <div class="tag">Negocio</div>
+        <h2>Economía y proyección</h2>
+        <p>Escenario conservador: 3 pilotos sin MRR en M1–M2 y 10 clientes recurrentes al mes 12. Sin contar auditorías one-off.</p>
+      </div>
+      <div class="figure">
+        <img src="assets/ingresos.svg" alt="Proyección de clientes recurrentes mensuales">
+        <div class="caption">Costes directos estimados USD 400–920/mes: margen de contribución superior al 85% desde M6.</div>
+      </div>
+      <div style="margin-top:16px">
+        <table>
+          <thead><tr><th>Plan</th><th>Para quién</th><th>Qué incluye</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Starter</strong></td><td>Empresas que empiezan a ordenar su seguridad</td><td>Monitorización CVE, resumen semanal, N1, hasta 2 activos</td></tr>
+            <tr><td><strong>Growth</strong></td><td>Empresas con clientes y datos sensibles</td><td>Todo Starter + auditoría Express trimestral, N2, alertas &lt;15 min, hasta 5 activos</td></tr>
+            <tr><td><strong>Enterprise</strong></td><td>Empresas con requisitos regulatorios</td><td>Auditoría completa anual, pentest staging trimestral, SLA dedicado, hasta 15 activos</td></tr>
+          </tbody>
+        </table>
+        <div class="caption">Precios de cada plan a solicitud: <a href="https://github.com/flechablanca19/BruceITSupportIA/issues/new/choose" target="_blank" rel="noopener">solicitalos mediante un issue en GitHub ↗</a>.</div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="sec-head">
+        <div class="tag">Ejecución</div>
+        <h2>Roadmap de 90 días</h2>
+        <p>De stack instalado a 3 clientes con suscripción recurrente, con KPIs claros al día 90.</p>
+      </div>
+      <div class="figure">
+        <img src="assets/roadmap-90-dias.svg" alt="Roadmap de 90 días">
+        <div class="caption">Metas día 90: 3 suscripciones activas, 2 casos de éxito, margen &gt;70%.</div>
+      </div>
+    </section>
+
+    <section id="siguientes">
+      <div class="sec-head">
+        <div class="tag">Próximos pasos</div>
+        <h2>Qué falta para arrancar</h2>
+      </div>
+      <div class="next">
+        <div class="card"><h3>1 · Cargar claves</h3><p>Copiar <code>.env.example</code> a <code>.env</code> y completar OpenRouter (producción) y, si se usan, API keys de threat intel.</p></div>
+        <div class="card"><h3>2 · Demo interna</h3><p>Correr una auditoría completa sobre un proyecto propio con <code>security-audit-skill</code>, <code>strix</code> y <code>cve-mcp</code>.</p></div>
+        <div class="card"><h3>3 · Primeros pilotos</h3><p>Activar outbound con agentes Sales y ofrecer Auditoría Express a 2–3 clientes piloto con caso de éxito a cambio.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Bruce IT Support IA</strong> · Documentación completa en <a href="https://github.com/flechablanca19/BruceITSupportIA/blob/main/docs/COMO_FUNCIONA.md">docs/COMO_FUNCIONA.md</a>,
+      <a href="https://github.com/flechablanca19/BruceITSupportIA/blob/main/docs/OPERACIONES.md">docs/OPERACIONES.md</a>, <a href="https://github.com/flechablanca19/BruceITSupportIA/blob/main/docs/ARQUITECTURA.md">docs/ARQUITECTURA.md</a> y
+      <a href="https://github.com/flechablanca19/BruceITSupportIA/blob/main/docs/NEGOCIO.md">docs/NEGOCIO.md</a>. Precios a solicitud en
+      <a href="https://github.com/flechablanca19/BruceITSupportIA/issues/new/choose">el formulario de issue</a>. Repositorio en
+      <a href="https://github.com/flechablanca19/BruceITSupportIA">github.com/flechablanca19/BruceITSupportIA</a>.
+      Código y documentación propia bajo licencia MIT; licencias de terceros en
+      <a href="https://github.com/flechablanca19/BruceITSupportIA/blob/main/THIRD_PARTY_LICENSES.md">THIRD_PARTY_LICENSES.md</a>.
+    </div>
+  </footer>
+</body>
+</html>

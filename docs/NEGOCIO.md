@@ -1,10 +1,10 @@
-# Plan de negocio — BruceITSupportIA (startup 100% agentes IA)
+# Plan de negocio — Bruce IT Support IA (startup 100% agentes IA)
 
 Decisiones recomendadas (siguiendo "utiliza lo que recomendarías como mejor"):
 
 ## 1. Posicionamiento
 
-- **Nombre de trabajo**: BruceITSupportIA.
+- **Nombre de trabajo**: Bruce IT Support IA.
 - **Qué es**: agencia de **ciberseguridad y soporte IT automatizada con agentes IA** para empresas y estudios profesionales hispanohablantes (Argentina/LATAM y España).
 - **Promesa**: "Auditorías de seguridad y soporte IT de nivel enterprise, con tiempo de respuesta de horas y presupuesto a medida, respaldados por evidencia verificada y un responsable humano."
 - **Diferenciador**: cada hallazgo se verifica de forma independiente (security-audit-skill + SkillEvaluator) y se enriquece con inteligencia CVE real (EPSS, KEV); los agentes son empleados de la operación, no solo la herramienta.

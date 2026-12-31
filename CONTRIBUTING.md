@@ -1,6 +1,6 @@
 # Cómo contribuir
 
-¡Gracias por querer sumar a BruceITSupportIA! Este repositorio es la cara pública de la startup: documentación, diagramas, configuración del stack y scripts reproducibles.
+¡Gracias por querer sumar a Bruce IT Support IA! Este repositorio es la cara pública de la startup: documentación, diagramas, configuración del stack y scripts reproducibles.
 
 ## Antes de empezar
 
@@ -20,6 +20,8 @@
 4. Validá localmente:
    ```bash
    python3 scripts/check-repo.py
+   python3 scripts/check-site.py
+   python3 scripts/check-web.py
    for f in scripts/*.sh; do bash -n "$f"; done
    ./scripts/verify-install.sh   # si tocaste el stack o los scripts de instalación
    ```

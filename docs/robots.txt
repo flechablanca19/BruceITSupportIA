@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flechablanca19.github.io/BruceITSupportIA/sitemap.xml

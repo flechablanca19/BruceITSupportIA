@@ -13,6 +13,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Agregado
 
+- **Vista previa local sin Terraform**: `scripts/servir-web.sh` sirve `web/` en `127.0.0.1:8080` (puerto libre automático) con motor Python sin dependencias o Docker directo reutilizando `infra/terraform/site/modules/docker/nginx.conf`; `scripts/check-web.py --smoke` ejecuta una prueba de humo HTTP en CI y local; `scripts/instalar-web.sh` incorpora la opción 7 / `--solo-local`; `verify-install.sh` verifica el camino local y la documentación (`README.md`, `web/README.md`, `docs/DESPLIEGUE_MULTINUBE.md`) lo explica.
+- **Validador del paquete `web/`**: `scripts/check-web.py` revisa archivos obligatorios, HTML, anclas, recursos locales, JSON-LD, metadatos SEO, marca visible `IT Support IA`, enlaces de `web/docs/*.md` y SVG; el workflow `ci.yml` ahora ejecuta `check-site.py`, `check-web.py` y `py_compile` de los scripts Python.
+- **SEO del paquete desplegable**: `web/index.html` incorpora el mismo JSON-LD (`Organization`, `WebSite`, servicios y FAQ) que `docs/index.html`, y ambos one-pagers enlazan al inicio (`index.html`).
+- **Despliegue multinube con Terraform**: `infra/terraform/site/` con stacks independientes y módulos reutilizables para **AWS** (S3 privado + CloudFront + ACM/Route 53 opcional), **Azure** (Storage Account + static website + CDN opcional), **Google Cloud** (Cloud Storage + HTTPS Load Balancer/Cloud CDN opcional), **DigitalOcean** (Spaces + CDN opcional), **Huawei Cloud** (OBS + website hosting) y **Docker local** (proveedor `kreuzwerker/docker` + contenedor Nginx local); cada stack incluye su `.env.example` (el `.env` local queda ignorado por git y `deploy-web.sh` lo carga solo); incluye `scripts/deploy-web.sh`, el asistente interactivo `scripts/instalar-web.sh` (preguntas simples por proveedor, genera `.env` + `terraform.tfvars`, valida, planifica/aplica y detecta puertos libres en Docker), validación CI en `.github/workflows/terraform.yml`, despliegue manual por nube en `.github/workflows/deploy-web.yml` (reusable `_terraform-cloud.yml`) y guía en `infra/terraform/site/README.md` + `docs/DESPLIEGUE_MULTINUBE.md`.
 - **Nueva identidad visual BRUCE**: logos oficiales de **BRUCE Protección Digital** y **BRUCE Forense Digital** (variantes para fondo claro y oscuro) en `docs/assets/`, isotipo cuadrado `logo.svg`, banner y social preview renovados, y los 5 diagramas SVG más el one-pager recoloreados con la paleta de la marca (magenta `#E02878`, azul marino `#101828`, blanco `#F8F8F8` y negro `#000008`).
 - **Protección de marca**: la carpeta fuente `logo BRUCE/` queda ignorada por git (solo se publican los assets derivados en `docs/assets/`) y `scripts/check-repo.py` la excluye de la validación.
 
@@ -23,7 +27,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [0.1.0] - 2026-12-30
 
-Primera versión pública del repositorio de BruceITSupportIA.
+Primera versión pública del repositorio de Bruce IT Support IA.
 
 ### Agregado
 

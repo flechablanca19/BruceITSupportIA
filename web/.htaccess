@@ -1,0 +1,41 @@
+# BruceITSupportIA - Configuración para Hostinger
+# ==================================================
+# Servidor: Apache
+# URL base: https://tudominio.com/web/
+# Punto de entrada: index.html
+
+# 1. Activar el motor de reescritura si no está ya activado
+# (Algunos hosts lo tienen pre-configurado, así que esto es opcional en muchos casos)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # 2. Servir el index.html para cualquier ruta que no sea un archivo o directorio existente
+    # Esto permite el routing cliente-side (el diagnóstico y navegación corren en el navegador)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-l
+    RewriteRule . /web/index.html [L]
+    
+    # 3. Cache control para archivos estáticos
+    <FilesMatch \.(css|js|png|jpg|jpeg|gif|svg|ico|webp)$>
+        Header set Cache-Control "max-age=31536000, public"
+    </FilesMatch>
+    
+    # 4. Evitar la indexación de directorios
+    Options -Indexes
+</IfModule>
+
+# 5. Alternativa: si el motor de reescritura ya está activado globalmente
+<IfModule !mod_rewrite.c>
+    # Para hosts que no permiten mod_rewrite, descomenta la línea siguiente:
+    # ErrorDocument 404 /web/index.html
+</IfModule>
+
+# 6. Headers de seguridad opcionales
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    # Redirigir HTTP a HTTPS si el host lo soporta (some Hostinger planes incluyen SSL gratuito)
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

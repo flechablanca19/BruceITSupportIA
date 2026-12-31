@@ -39,6 +39,10 @@ dist/
 *.tfstate
 *.tfstate.*
 terraform.tfvars
+*.tfplan
+tfplan
+_backend.tf
+backend.hcl
 crash.log
 
 # Sistema y editores

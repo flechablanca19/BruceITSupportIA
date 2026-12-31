@@ -1,6 +1,6 @@
 # Cómo funciona la startup — Manual completo
 
-> BruceITSupportIA · agencia de **ciberseguridad y soporte IT aumentada por agentes IA** para empresas y estudios profesionales hispanohablantes.
+> Bruce IT Support IA · agencia de **ciberseguridad y soporte IT aumentada por agentes IA** para empresas y estudios profesionales hispanohablantes.
 > Documentos relacionados: [Arquitectura](ARQUITECTURA.md) · [Operaciones y SOPs](OPERACIONES.md) · [Modelo de negocio](NEGOCIO.md) · [Instalación](INSTALACION.md).
 
 ## Resumen en 1 minuto
@@ -11,7 +11,7 @@
 4. **Por qué funciona**: el stack instalado convierte trabajo de consultoría caro en pipelines reproducibles; la verificación independiente y el HITL mantienen la confianza y reducen riesgo legal.
 5. **Dónde está hoy**: stack instalado y verificado (19 checks OK), documentación y plan listos; faltan claves reales y ejecutar la demo/pilotos.
 
-![Arquitectura de BruceITSupportIA](assets/arquitectura.svg)
+![Arquitectura de Bruce IT Support IA](assets/arquitectura.svg)
 
 ## 1. Qué vende la startup
 

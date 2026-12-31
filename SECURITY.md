@@ -1,6 +1,6 @@
 # Política de seguridad
 
-En BruceITSupportIA nos tomamos la seguridad en serio: es nuestro producto. Esta política aplica a los repositorios, la documentación y los sistemas propios de BruceITSupportIA. **No aplica a sistemas o datos de clientes**: las pruebas sobre ellos se rigen por el contrato, el NDA y la carta de autorización escrita correspondiente.
+En Bruce IT Support IA nos tomamos la seguridad en serio: es nuestro producto. Esta política aplica a los repositorios, la documentación y los sistemas propios de Bruce IT Support IA. **No aplica a sistemas o datos de clientes**: las pruebas sobre ellos se rigen por el contrato, el NDA y la carta de autorización escrita correspondiente.
 
 ## Reportar una vulnerabilidad
 
@@ -40,7 +40,7 @@ Dentro de esos límites no tomaremos acciones legales ni reclamaremos por el acc
 
 ## Alcance
 
-- **Dentro de alcance**: este repositorio (documentación, scripts, configuración, infraestructura de ejemplo) y los servicios que BruceITSupportIA publique bajo su cuenta.
+- **Dentro de alcance**: este repositorio (documentación, scripts, configuración, infraestructura de ejemplo) y los servicios que Bruce IT Support IA publique bajo su cuenta.
 - **Fuera de alcance**: repositorios de terceros referenciados en `repos/` o enlaces externos; sistemas de clientes; cuentas de GitHub de colaboradores.
 
 Para pruebas activas (pentesting) sobre sistemas de un cliente se requiere **autorización escrita previa** con objetivos y ventana horaria definidos. Ver [SOP-03 en docs/OPERACIONES.md](docs/OPERACIONES.md#sop-03--autorización-de-pentest-y-legal).
@@ -48,5 +48,5 @@ Para pruebas activas (pentesting) sobre sistemas de un cliente se requiere **aut
 ## Buenas prácticas del repositorio
 
 - Nunca se commitean `.env`, tokens, claves privadas ni datos de clientes.
-- El CI ejecuta `scripts/check-repo.py` para detectar enlaces rotos, JSON/SVG inválidos y posibles secretos.
+- El CI ejecuta `scripts/check-repo.py`, `scripts/check-site.py` y `scripts/check-web.py` para detectar enlaces rotos, JSON/SVG inválidos, problemas del paquete web y posibles secretos.
 - Las claves de producción se gestionan con OpenRouter y Terraform; los datos de clientes solo circulan por proveedores de producción.

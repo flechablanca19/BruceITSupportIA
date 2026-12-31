@@ -6,7 +6,7 @@ El repositorio es la primera forma de acercamiento de un cliente. Esta guía res
 
 | Campo | Valor recomendado |
 |---|---|
-| **Nombre** | `BruceITSupportIA` |
+| **Nombre** | `Bruce IT Support IA` |
 | **Descripción** | Ciberseguridad y soporte IT de nivel enterprise para empresas y estudios profesionales: auditorías verificadas y Ciber-Soporte mensual operados por agentes IA + supervisión humana. |
 | **Sitio web** | Dejar vacío hasta tener landing propia (o enlazar el one-pager publicado) |
 | **Topics** | `cybersecurity`, `it-support`, `ai-agents`, `opencode`, `openrouter`, `security-audit`, `mcp`, `terraform`, `business`, `latam`, `spain` |
@@ -93,7 +93,7 @@ Si se recrea desde cero:
 ```bash
 git init -b main
 git add -A
-git commit -m "feat: versión pública inicial de BruceITSupportIA"
+git commit -m "feat: versión pública inicial de Bruce IT Support IA"
 git remote add origin https://github.com/flechablanca19/BruceITSupportIA.git
 git push -u origin main
 ```

@@ -1,0 +1,7 @@
+# Copiá a terraform.tfvars (ignorado por git) y ajustá los valores.
+# Las credenciales se configuran con variables de entorno de Huawei Cloud.
+
+huawei_region      = "la-north-2"
+huawei_bucket_name = "bruce-it-support-ia-site-cambiar"
+
+force_destroy = false

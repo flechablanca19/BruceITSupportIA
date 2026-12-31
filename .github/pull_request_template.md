@@ -16,7 +16,7 @@
 
 ## Checklist
 
-- [ ] Ejecuté `python3 scripts/check-repo.py` y pasó sin errores.
+- [ ] Ejecuté `python3 scripts/check-repo.py`, `scripts/check-site.py` y `scripts/check-web.py` y pasaron sin errores.
 - [ ] Validé la sintaxis de los scripts (`bash -n`) si toqué archivos `.sh`.
 - [ ] No incluí secretos, tokens, `.env`, datos personales ni datos de clientes.
 - [ ] Actualicé la documentación relacionada (README y/o `docs/`).

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="Roadmap de 90 días">
+  <defs>
+    <style>
+      text { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #101828; }
+      .title { font-size: 30px; font-weight: 800; }
+      .sub { font-size: 14.5px; fill: #5f6b7e; }
+      .phase { font-size: 11px; font-weight: 800; letter-spacing: 1.1px; }
+      .h { font-size: 16px; font-weight: 700; }
+      .b { font-size: 11.8px; fill: #475467; }
+      .small { font-size: 10.5px; fill: #5f6b7e; }
+      .kpi { font-size: 13px; font-weight: 800; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="640" fill="#f8f7fa"/>
+  <text x="40" y="48" class="title">Roadmap · primeros 90 días</text>
+  <text x="40" y="74" class="sub">De stack instalado a 3 clientes con suscripción recurrente</text>
+
+  <!-- Phase 1 -->
+  <rect x="40" y="112" width="260" height="372" rx="14" fill="#ffffff" stroke="#fbcfe8" stroke-width="1.5"/>
+  <rect x="40" y="112" width="260" height="10" rx="5" fill="#be185d"/>
+  <text x="58" y="152" class="phase" style="fill:#9d174d">DÍAS 1 – 14</text>
+  <text x="58" y="182" class="h">Fundaciones y demo</text>
+  <text x="58" y="216" class="b">• Completar .env: OpenRouter,</text>
+  <text x="58" y="234" class="b">  NVD, GitHub, NVIDIA</text>
+  <text x="58" y="260" class="b">• Auditoría demo a proyecto propio</text>
+  <text x="58" y="284" class="b">• Definir permisos y guardrails</text>
+  <text x="58" y="308" class="b">  por tipo de agente</text>
+  <text x="58" y="332" class="b">• 3 plantillas: propuesta, SOW y</text>
+  <text x="58" y="350" class="b">  carta de autorización</text>
+  <rect x="58" y="404" width="224" height="56" rx="10" fill="#fdf2f8" stroke="#fbcfe8"/>
+  <text x="72" y="426" class="small">ENTREGABLE</text>
+  <text x="72" y="446" class="b">Informe demo + stack verificado</text>
+
+  <!-- Phase 2 -->
+  <rect x="330" y="112" width="260" height="372" rx="14" fill="#ffffff" stroke="#d5deeb" stroke-width="1.5"/>
+  <rect x="330" y="112" width="260" height="10" rx="5" fill="#243b63"/>
+  <text x="348" y="152" class="phase" style="fill:#1e2a44">DÍAS 15 – 30</text>
+  <text x="348" y="182" class="h">Operación y producto</text>
+  <text x="348" y="216" class="b">• Runbook operativo y SLAs</text>
+  <text x="348" y="240" class="b">• Terraform aplicado: workspace,</text>
+  <text x="348" y="258" class="b">  key y guardrail de OpenRouter</text>
+  <text x="348" y="284" class="b">• Landing + one-pager comercial</text>
+  <text x="348" y="308" class="b">• Checklist legal y de autorización</text>
+  <text x="348" y="332" class="b">• Fijar precios y alcance</text>
+  <rect x="348" y="404" width="224" height="56" rx="10" fill="#eef2f7" stroke="#d5deeb"/>
+  <text x="362" y="426" class="small">ENTREGABLE</text>
+  <text x="362" y="446" class="b">Oferta productizada y operable</text>
+
+  <!-- Phase 3 -->
+  <rect x="620" y="112" width="260" height="372" rx="14" fill="#ffffff" stroke="#fbcfe8" stroke-width="1.5"/>
+  <rect x="620" y="112" width="260" height="10" rx="5" fill="#e02878"/>
+  <text x="638" y="152" class="phase" style="fill:#9d174d">DÍAS 31 – 60</text>
+  <text x="638" y="182" class="h">Pilotos y validación</text>
+  <text x="638" y="216" class="b">• 3 clientes piloto a precio</text>
+  <text x="638" y="234" class="b">  reducido (caso de éxito)</text>
+  <text x="638" y="260" class="b">• Medir coste LLM y horas</text>
+  <text x="638" y="278" class="b">  humanas por entrega</text>
+  <text x="638" y="304" class="b">• Ajustar precios, alcance y SLA</text>
+  <text x="638" y="328" class="b">• 2 testimonios + 1 caso de éxito</text>
+  <rect x="638" y="404" width="224" height="56" rx="10" fill="#fdf2f8" stroke="#fbcfe8"/>
+  <text x="652" y="426" class="small">ENTREGABLE</text>
+  <text x="652" y="446" class="b">3 pilotos ejecutados y medidos</text>
+
+  <!-- Phase 4 -->
+  <rect x="910" y="112" width="250" height="372" rx="14" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+  <rect x="910" y="112" width="250" height="10" rx="5" fill="#f59e0b"/>
+  <text x="928" y="152" class="phase" style="fill:#b45309">DÍAS 61 – 90</text>
+  <text x="928" y="182" class="h">Ventas y recurrencia</text>
+  <text x="928" y="216" class="b">• Cerrar 3 suscripciones Starter</text>
+  <text x="928" y="240" class="b">• Outbound con agentes Sales</text>
+  <text x="928" y="264" class="b">• Automatizar monitorización CVE</text>
+  <text x="928" y="288" class="b">• Revisión mensual de KPIs</text>
+  <text x="928" y="312" class="b">• Plan de escalado a 10 clientes</text>
+  <rect x="928" y="404" width="214" height="56" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="942" y="426" class="small">ENTREGABLE</text>
+  <text x="942" y="446" class="b">3 retainers activos</text>
+
+  <!-- KPIs -->
+  <rect x="40" y="512" width="1120" height="96" rx="14" fill="#101828"/>
+  <text x="60" y="540" class="phase" style="fill:#f9a8d4">METAS AL DÍA 90</text>
+  <text x="60" y="568" class="kpi" style="fill:#ffffff">3 suscripciones</text>
+  <text x="248" y="568" class="kpi" style="fill:#ffffff">NPS ≥ 50</text>
+  <text x="455" y="568" class="kpi" style="fill:#ffffff">2 casos de éxito</text>
+  <text x="650" y="568" class="kpi" style="fill:#ffffff">20 leads/mes</text>
+  <text x="830" y="568" class="kpi" style="fill:#ffffff">Margen &gt; 70%</text>
+  <text x="990" y="568" class="kpi" style="fill:#ffffff">Entrega ≤ 10 días</text>
+  <text x="60" y="592" style="font-size:10.5px;fill:#94a3b8">KPIs de seguimiento semanal: pipeline, tasa de cierre, coste LLM por proyecto, NPS y tiempo de entrega.</text>
+</svg>

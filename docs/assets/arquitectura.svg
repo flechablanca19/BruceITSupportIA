@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-label="Arquitectura de BruceITSupportIA">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-label="Arquitectura de Bruce IT Support IA">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6b7e"/>
@@ -22,7 +22,7 @@
   <rect width="1200" height="860" fill="#f8f7fa"/>
   <rect width="1200" height="860" fill="url(#dots)"/>
 
-  <text x="40" y="52" class="title">Arquitectura · BruceITSupportIA</text>
+  <text x="40" y="52" class="title">Arquitectura · Bruce IT Support IA</text>
   <text x="40" y="78" class="sub">Startup 100% agentes IA con supervisión humana (HITL) en las decisiones críticas</text>
 
   <rect x="830" y="26" width="330" height="40" rx="20" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
@@ -126,5 +126,5 @@
   <text x="646" y="785" class="h">FreeLLMAPI · SOLO DEV (127.0.0.1:3011)</text>
   <text x="646" y="804" class="b">gateway OpenAI-compatible · proveedores gratuitos · failover</text>
 
-  <text x="40" y="848" class="small">BruceITSupportIA · documentación técnica · los datos de clientes nunca pasan por tiers gratuitos</text>
+  <text x="40" y="848" class="small">Bruce IT Support IA · documentación técnica · los datos de clientes nunca pasan por tiers gratuitos</text>
 </svg>
