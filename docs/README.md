@@ -34,7 +34,7 @@ La identidad visual usa la paleta de los logos de BRUCE: magenta `#E02878`, azul
 
 | Archivo | Qué muestra |
 |---|---|
-| `assets/banner.svg` | Portada del README con la marca BRUCE |
+| `assets/banner-bruce.svg` | Portada del README con la marca BRUCE |
 | `assets/logo.svg` | Isotipo cuadrado BRUCE (favicon y avatares) |
 | `assets/bruce-proteccion-blanco.png` | Logo oficial BRUCE Protección Digital para fondos oscuros |
 | `assets/bruce-proteccion-oscuro.png` | Logo oficial BRUCE Protección Digital para fondos claros |

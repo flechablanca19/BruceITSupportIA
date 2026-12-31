@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/banner.svg" alt="Bruce IT Support IA — Ciberseguridad y soporte IT operado por agentes IA" width="100%">
+  <img src="docs/assets/banner-bruce.svg" alt="Bruce IT Support IA — Ciberseguridad y soporte IT operado por agentes IA" width="100%">
   <br><br>
 
   [![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-e02878?style=flat-square)](LICENSE)
